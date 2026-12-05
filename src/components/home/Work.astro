@@ -1,8 +1,14 @@
 ---
 import { localizedPath, type Lang } from '../../i18n';
-import type { HomeContent } from '../../content/types';
+import type { CaseScene, HomeContent } from '../../content/types';
+import bakuun from '../../assets/illustrations/case-bakuun.dark.svg?url';
+import aevice from '../../assets/illustrations/case-aevice.dark.svg?url';
+import woven from '../../assets/illustrations/case-woven.dark.svg?url';
+import netwealth from '../../assets/illustrations/case-netwealth.dark.svg?url';
+import watt from '../../assets/illustrations/case-watt.dark.svg?url';
 interface Props { t: HomeContent['work']; lang: Lang }
 const { t, lang } = Astro.props;
+const scenes: Record<CaseScene, string> = { bakuun, aevice, woven, netwealth, watt };
 ---
 <section id="work" class="work inverse">
   <div class="container section inner">
@@ -17,6 +23,7 @@ const { t, lang } = Astro.props;
     {t.cases.map((c) => (
       <article id={c.id} class="case" aria-labelledby={`${c.id}-title`}>
         <div class="side">
+          <img class="scene" src={scenes[c.scene]} alt={c.sceneLabel} width="320" height="320" loading="lazy" decoding="async" />
           <div class="meta">
             <span>{c.meta}</span>
             <span class="badge">{t.passed}</span>
@@ -54,6 +61,7 @@ const { t, lang } = Astro.props;
     flex: 1 1 300px; min-width: 0; padding: 36px; border-right: 1px solid var(--inv-line);
     display: flex; flex-direction: column; gap: 16px;
   }
+  .scene { display: block; width: 100%; max-width: 240px; height: auto; margin: -8px 0 4px; }
   .meta {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     font-family: var(--font-mono); font-size: 13px; color: var(--inv-muted);

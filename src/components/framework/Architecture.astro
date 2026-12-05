@@ -1,0 +1,95 @@
+---
+import type { FrameworkContent } from '../../content/types';
+interface Props { t: FrameworkContent['architecture'] }
+const { t } = Astro.props;
+---
+<section aria-labelledby="arch-h" class="arch inverse">
+  <div class="container inner">
+    <div class="head">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="arch-h" class="title">{t.heading}</h2>
+    </div>
+
+    <ol role="list" class="layers" aria-label={t.layersLabel}>
+      {t.layers.map((layer, i) => (
+        <li class="layer-wrap">
+          {i > 0 && (
+            <span class="arrow" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+          )}
+          <div class:list={['layer', { highlight: layer.highlight }]}>
+            <p class="tag">{layer.tag}</p>
+            <h3>{layer.name}</h3>
+            <p class="text">{layer.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="loops">
+      {t.loops.map((loop) => (
+        <div class="loop">
+          <h3 class="loop-label">{loop.label}</h3>
+          <ol role="list" class="steps">
+            {loop.steps.map((step, i) => (
+              <li>
+                {i > 0 && <span class="step-arrow" aria-hidden="true">→</span>}
+                <span class:list={['step', { last: i === loop.steps.length - 1 }]}>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .arch { background: var(--inv); color: var(--inv-text); }
+  .inner { padding-block: 96px; display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow { color: var(--inv-muted); }
+  .title {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;
+  }
+
+  .layers { margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; }
+  .layer-wrap { flex: 1 1 150px; display: flex; align-items: stretch; }
+  .layer-wrap:not(:first-child) { flex-basis: 188px; }
+  .arrow { display: flex; align-items: center; padding: 0 8px; color: #8A877F; }
+  .layer {
+    flex: 1; border: 1px solid var(--inv-chip); padding: 22px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .layer.highlight { border: 1.5px solid var(--accent); }
+  .tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.3; }
+  .text { font-size: 14px; color: #BDBAB3; }
+
+  .loops { display: flex; flex-wrap: wrap; gap: 20px; }
+  .loop {
+    flex: 1 1 420px; min-width: 0; border: 1px dashed #6A6760; padding: 24px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .loop-label { font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--inv-muted); }
+  .steps {
+    margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  .steps li { display: inline-flex; align-items: center; gap: 10px; }
+  .step { background: #2A2A2A; padding: 8px 12px; }
+  .step.last { background: var(--accent); color: var(--on-accent); }
+
+  /* Narrow screens: stack the layers and point the arrows down. */
+  @media (max-width: 900px) {
+    .layers { flex-direction: column; }
+    .layer-wrap { flex-direction: column; flex-basis: auto !important; }
+    .arrow { justify-content: center; padding: 6px 0; transform: rotate(90deg); }
+  }
+  @media (max-width: 640px) {
+    .inner { padding-block: 72px; }
+    .loop { flex-basis: 100%; padding: 20px; }
+  }
+</style>

@@ -93,3 +93,14 @@ a:hover { color: var(--muted); }
 .btn-outline:hover { background: var(--ink); color: var(--bg); }
 
 .chip { border: 1px solid var(--ink); padding: 4px 10px; }
+
+/* Code blocks (always dark) */
+.code {
+  margin: 0; background: #141414; color: #EDEBE6;
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.75;
+  padding: 28px; overflow-x: auto; white-space: pre; tab-size: 2;
+}
+.code .c-comment { color: #A3A09A; }
+.code .c-keyword { color: #C4B5FD; }
+.code .c-string { color: #FCD34D; }
+@media (max-width: 640px) { .code { font-size: 13px; padding: 20px; } }

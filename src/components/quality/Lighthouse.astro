@@ -1,0 +1,54 @@
+---
+import type { LighthouseKey, QualityContent } from '../../content/types';
+interface Props { t: QualityContent['lighthouse']; scores: Record<LighthouseKey, number> }
+const { t, scores } = Astro.props;
+const R = 50;
+const C = 2 * Math.PI * R;
+const keys: LighthouseKey[] = ['performance', 'accessibility', 'bestPractices', 'seo'];
+const rings = keys.map((k) => ({
+  label: t.labels[k],
+  value: scores[k],
+  dash: `${((C * scores[k]) / 100).toFixed(1)} ${C.toFixed(1)}`,
+}));
+---
+<section class="lh inverse" aria-labelledby="lh-h">
+  <div class="container inner">
+    <div class="head">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="lh-h">{t.heading}</h2>
+    </div>
+    <ul role="list" class="rings">
+      {rings.map((r) => (
+        <li>
+          <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label={`${r.label} ${r.value} / 100`}>
+            <circle cx="60" cy="60" r={R} fill="none" stroke="#2C2C2C" stroke-width="10"></circle>
+            <circle cx="60" cy="60" r={R} fill="none" style="stroke: var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray={r.dash} transform="rotate(-90 60 60)"></circle>
+            <text x="60" y="70" text-anchor="middle" fill="#EDEBE6" font-family="Space Grotesk Variable, Space Grotesk, sans-serif" font-size="30" font-weight="600">{r.value}</text>
+          </svg>
+          <span class="label" aria-hidden="true">{r.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lh { background: var(--inv); color: var(--inv-text); }
+  .inner { padding-block: 96px; display: flex; flex-wrap: wrap; gap: 56px; }
+  .head { flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+  .eyebrow { color: var(--inv-muted); }
+  h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;
+  }
+  .rings {
+    flex: 2 1 560px; min-width: 0; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px;
+  }
+  .rings li { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .label { font-family: var(--font-mono); font-size: 13px; color: #BDBAB3; text-align: center; }
+  @media (max-width: 640px) {
+    .inner { padding-block: 72px; }
+    .rings { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

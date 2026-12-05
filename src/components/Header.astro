@@ -18,14 +18,25 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
       <span class="logo-mark" aria-hidden="true"></span>{site.logo}
     </a>
     <nav aria-label={t.nav.label} class="nav">
-      <a href={section('approach')}>{t.nav.approach}</a>
-      <a href={section('work')}>{t.nav.work}</a>
-      <a href={localizedPath(lang, '/framework/')} aria-current={page === '/framework/' ? 'page' : undefined}>{t.nav.framework}</a>
-      <a href={localizedPath(lang, '/quality/')} aria-current={page === '/quality/' ? 'page' : undefined} class="live">
-        <span class="dot" aria-hidden="true"></span>{t.nav.liveQa}
-      </a>
-      <a href={section('history')}>{t.nav.history}</a>
-      <a href={section('contact')} class="cv">{t.nav.downloadCv}</a>
+      {onHome ? (
+        <>
+          <a href={section('approach')}>{t.nav.approach}</a>
+          <a href={section('work')}>{t.nav.work}</a>
+          <a href={localizedPath(lang, '/framework/')}>{t.nav.framework}</a>
+          <a href={localizedPath(lang, '/quality/')} class="live"><span class="dot" aria-hidden="true"></span>{t.nav.liveQa}</a>
+          <a href={section('history')}>{t.nav.history}</a>
+          <a href={section('contact')} class="cv">{t.nav.downloadCv}</a>
+        </>
+      ) : (
+        <>
+          <a href={home}>{t.nav.home}</a>
+          <a href={localizedPath(lang, '/framework/')} aria-current={page === '/framework/' ? 'page' : undefined}>{t.nav.framework}</a>
+          <a href={localizedPath(lang, '/quality/')} aria-current={page === '/quality/' ? 'page' : undefined} class="live">
+            <span class="dot" aria-hidden="true"></span>{t.nav.liveQa}
+          </a>
+          <a href={section('contact')} class="cv">{t.nav.contact}</a>
+        </>
+      )}
       <div class="controls">
         <LangSwitch lang={lang} page={page} t={t.language} />
         <ThemeToggle t={t.theme} />

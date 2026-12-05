@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RunPanel from '../../components/quality/RunPanel.astro';
+import Suites from '../../components/quality/Suites.astro';
+import Lighthouse from '../../components/quality/Lighthouse.astro';
+import HowItWorks from '../../components/quality/HowItWorks.astro';
+import { getContent, languages, localizedPath, type Lang } from '../../i18n';
+import { results } from '../../data/results';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { quality: t } = getContent(lang);
+const home = localizedPath(lang, '/');
+---
+<BaseLayout lang={lang} page="/quality/" title={t.meta.title} description={t.meta.description}>
+  <section class="container q-hero">
+    <div class="copy">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1>{t.hero.heading}</h1>
+      <p class="intro">{t.hero.intro}</p>
+    </div>
+    {results.sample && <p class="sample" data-sample-badge>{t.hero.sampleBadge}</p>}
+  </section>
+  <RunPanel t={t} runs={results.runs} />
+  <Suites t={t.suites} suites={results.suites} />
+  <Lighthouse t={t.lighthouse} scores={results.lighthouse} />
+  <HowItWorks t={t.how} contactHref={`${home}#contact`} frameworkHref={localizedPath(lang, '/framework/')} />
+</BaseLayout>
+
+<style>
+  .q-hero {
+    padding-block: 88px 48px;
+    display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between;
+  }
+  .copy { flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  h1 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(42px, 5.2vw, 76px); line-height: 1.02; letter-spacing: -0.035em;
+  }
+  .intro { font-size: 19px; color: var(--body); max-width: 640px; }
+  .sample { font-family: var(--font-mono); font-size: 12px; border: 1.5px dashed var(--ink); padding: 10px 14px; }
+  @media (max-width: 640px) {
+    .q-hero { padding-block: 40px 40px; gap: 24px; }
+    h1 { font-size: clamp(36px, 10vw, 42px); }
+    .intro { font-size: 17px; }
+  }
+</style>

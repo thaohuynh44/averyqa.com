@@ -1,0 +1,34 @@
+---
+import type { FrameworkContent } from '../../content/types';
+import { highlightTs } from '../../lib/code';
+interface Props { t: FrameworkContent['example'] }
+const { t } = Astro.props;
+const code = highlightTs(t.code);
+---
+<section class="example">
+  <div class="container section inner">
+    <div class="copy">
+      <div class="section-head">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 class="title">{t.heading}</h2>
+      </div>
+      <p class="text">{t.text}</p>
+    </div>
+    <pre class="code sample" tabindex="0" aria-label={t.codeLabel}><code set:html={code} /></pre>
+  </div>
+</section>
+
+<style>
+  .example { border-top: 1px solid var(--line); }
+  .inner { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .copy { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .title {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;
+  }
+  .text { color: var(--body); }
+  .sample { flex: 1 1 560px; min-width: 0; line-height: 1.8; padding: 32px; box-shadow: 12px 12px 0 var(--accent); }
+  @media (max-width: 640px) {
+    .sample { padding: 20px; box-shadow: 8px 8px 0 var(--accent); }
+  }
+</style>

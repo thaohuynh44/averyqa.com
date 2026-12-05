@@ -1,0 +1,150 @@
+---
+import type { QualityContent } from '../../content/types';
+import type { QaRun } from '../../data/types';
+import { formatDuration } from '../../data/results';
+
+interface Props { t: QualityContent; runs: QaRun[] }
+const { t, runs } = Astro.props;
+
+const view = (run: QaRun) => ({
+  id: `${t.latest.runPrefix}${run.id}`,
+  headline: t.latest.headlines[run.status],
+  meta: `${t.latest.runPrefix}${run.id} · ${run.branch} · ${run.blocking}${t.latest.blockingSuffix}`,
+  passed: String(run.passed),
+  failed: String(run.failed),
+  flaky: String(run.flaky),
+  duration: formatDuration(run.durationMs),
+});
+const latestIndex = runs.length - 1;
+const latestRun = runs[latestIndex];
+const latest = latestRun ? view(latestRun) : undefined;
+---
+{latest && latestRun && (
+<div data-runs>
+  <section aria-label={t.latest.label} class="container latest-wrap">
+    <div class="latest inverse" data-status={latestRun.status}>
+      <div class="summary">
+        <span class="badge" aria-hidden="true">
+          <svg class="icon-pass" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          <svg class="icon-fail" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </span>
+        <div>
+          <p class="headline" data-field="headline">{latest.headline}</p>
+          <p class="meta" data-field="meta">{latest.meta}</p>
+        </div>
+      </div>
+      <dl class="counts">
+        <div><dt>{t.latest.passed}</dt><dd class="n-pass" data-field="passed">{latest.passed}</dd></div>
+        <div><dt>{t.latest.failed}</dt><dd data-field="failed">{latest.failed}</dd></div>
+        <div><dt>{t.latest.flaky}</dt><dd class="n-flaky" data-field="flaky">{latest.flaky}</dd></div>
+        <div><dt>{t.latest.duration}</dt><dd data-field="duration">{latest.duration}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section aria-labelledby="history-h" class="container history">
+    <div class="head">
+      <h2 id="history-h">{t.history.heading}</h2>
+      <ul role="list" class="legend">
+        {(['pass', 'retry', 'fail'] as const).map((s) => (
+          <li><span class={`swatch s-${s}`} aria-hidden="true"></span>{t.history.legend[s]}</li>
+        ))}
+      </ul>
+    </div>
+    <div role="group" aria-label={t.history.groupLabel} class="runs">
+      {runs.map((run, i) => {
+        const v = view(run);
+        return (
+          <button
+            type="button"
+            class={`run s-${run.status}`}
+            aria-label={`${t.history.runLabelPrefix}${run.id}, ${t.history.legend[run.status]}`}
+            aria-pressed={i === latestIndex ? 'true' : 'false'}
+            data-run
+            data-status={run.status}
+            data-id={v.id}
+            data-headline={v.headline}
+            data-meta={v.meta}
+            data-passed={v.passed}
+            data-failed={v.failed}
+            data-flaky={v.flaky}
+            data-duration={v.duration}
+          ></button>
+        );
+      })}
+    </div>
+    <p class="showing" aria-live="polite">{t.history.showing} <span data-field="id">{latest.id}</span> · {t.history.clickRun}</p>
+  </section>
+</div>
+)}
+
+<style>
+  .latest-wrap { padding-bottom: 72px; }
+  .latest {
+    background: var(--inv); color: var(--inv-text);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px;
+    padding: 32px 36px; box-shadow: 12px 12px 0 var(--accent);
+  }
+  .summary { display: flex; align-items: center; gap: 18px; flex: 1 1 360px; }
+  .badge {
+    width: 56px; height: 56px; flex: 0 0 56px; border-radius: 50%;
+    background: var(--accent); color: var(--on-accent);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .icon-fail { display: none; }
+  .latest[data-status='retry'] .badge { background: var(--retry); }
+  .latest[data-status='fail'] .badge { background: #EDEBE6; }
+  .latest[data-status='fail'] .icon-pass { display: none; }
+  .latest[data-status='fail'] .icon-fail { display: block; }
+  .headline { font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; }
+  .meta { font-family: var(--font-mono); font-size: 13px; color: var(--inv-muted); }
+  .counts { margin: 0; display: flex; flex-wrap: wrap; gap: 36px; font-family: var(--font-mono); }
+  dt { font-size: 12px; color: var(--inv-muted); }
+  dd { margin: 0; font-size: 28px; }
+  .n-pass { color: #4ADE80; }
+  .n-flaky { color: #FCD34D; }
+
+  .history { padding-bottom: 80px; display: flex; flex-direction: column; gap: 18px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  h2 { font-family: var(--font-display); font-size: 24px; font-weight: 600; }
+  .legend {
+    margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  }
+  .legend li { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 12px; height: 12px; display: inline-block; }
+  .s-pass { background: var(--pass); }
+  .s-retry { background: var(--retry); }
+  .s-fail { background: var(--ink); }
+  .runs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .run { width: 44px; height: 44px; padding: 0; cursor: pointer; border: 3px solid transparent; }
+  .run:hover { border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+  .run[aria-pressed='true'] { border-color: var(--ink); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .showing { font-family: var(--font-mono); font-size: 13px; color: var(--body); }
+
+  @media (max-width: 640px) {
+    .latest { padding: 24px; box-shadow: 8px 8px 0 var(--accent); }
+    .headline { font-size: 26px; }
+    .counts { gap: 20px 28px; }
+  }
+</style>
+
+<script>
+  const FIELDS = ['headline', 'meta', 'passed', 'failed', 'flaky', 'duration', 'id'] as const;
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-runs]')) {
+    const card = root.querySelector<HTMLElement>('.latest');
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-run]')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        if (card) card.dataset.status = button.dataset.status;
+        for (const field of FIELDS) {
+          const el = root.querySelector<HTMLElement>(`[data-field="${field}"]`);
+          const value = button.dataset[field];
+          if (el && value !== undefined) el.textContent = value;
+        }
+      });
+    }
+  }
+</script>

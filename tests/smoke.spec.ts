@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { HomePage, SECTION_IDS } from './pages/HomePage';
+import { FrameworkPage } from './pages/FrameworkPage';
+import { QualityPage } from './pages/QualityPage';
 import { languages } from './support/content';
+import { PAGES, headlineOf, titleOf } from './support/pages';
 
 test.describe('Root redirect', () => {
   test.describe('English browser', () => {
@@ -29,21 +32,25 @@ test.describe('Root redirect', () => {
 });
 
 for (const lang of languages) {
-  test.describe(`Home (${lang})`, () => {
-    test('loads with the right language, title and headline', async ({ page }) => {
+  for (const { name, create } of PAGES) {
+    test(`${name} (${lang}) loads with the right language, title and headline`, async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
-      const home = new HomePage(page, lang);
-      await home.goto();
+      const p = create(page, lang);
+      const response = await page.goto(p.url);
+      expect(response?.status()).toBe(200);
 
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
-      await expect(page).toHaveTitle(home.home.meta.title);
-      await expect(home.heading).toHaveText(home.home.hero.headline);
+      await expect(page).toHaveTitle(titleOf(p));
+      await expect(p.heading).toHaveText(headlineOf(p));
       await expect(page.locator(`link[rel="alternate"][hreflang="${lang === 'en' ? 'vi' : 'en'}"]`)).toHaveCount(1);
       expect(errors).toEqual([]);
     });
+  }
+
+  test.describe(`Home (${lang})`, () => {
 
     test('shows every section', async ({ page }) => {
       const home = new HomePage(page, lang);
@@ -136,4 +143,47 @@ test.describe('Theme', () => {
     const themeAtBody = await page.evaluate(() => (window as unknown as { themeAtBody?: string }).themeAtBody);
     expect(themeAtBody).toBe('dark');
   });
+});
+
+for (const lang of languages) {
+  test.describe(`Page links (${lang})`, () => {
+    test('Home menu opens the Framework and Live QA pages', async ({ page }) => {
+      const home = new HomePage(page, lang);
+      await home.goto();
+      await home.navLink(home.common.nav.framework).click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/framework/$`));
+      const fw = new FrameworkPage(page, lang);
+      await expect(fw.navLink(fw.common.nav.framework)).toHaveAttribute('aria-current', 'page');
+
+      await fw.navLink(fw.common.nav.liveQa).click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/quality/$`));
+      const q = new QualityPage(page, lang);
+      await expect(q.navLink(q.common.nav.liveQa)).toHaveAttribute('aria-current', 'page');
+    });
+
+    test('the deep-dive link on TC-001 opens the Framework page', async ({ page }) => {
+      const home = new HomePage(page, lang);
+      await home.goto();
+      await page.locator('#tc-001').getByRole('link', { name: home.home.work.deepDive }).click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/framework/$`));
+    });
+
+    test('Framework links back to the test cases and on to Live QA', async ({ page }) => {
+      const fw = new FrameworkPage(page, lang);
+      await fw.goto();
+      await fw.backLink.click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/#work$`));
+      await fw.goto();
+      await fw.qualityCta.click();
+      await expect(page).toHaveURL(new RegExp(`/${lang}/quality/$`));
+    });
+  });
+}
+
+test('language switch on a sub-page stays on that page', async ({ page }) => {
+  const fw = new FrameworkPage(page, 'en');
+  await fw.goto();
+  await fw.languageLink('vi').click();
+  await expect(page).toHaveURL(/\/vi\/framework\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'vi');
 });

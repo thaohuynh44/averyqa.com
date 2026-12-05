@@ -1,45 +1,40 @@
 import type { Locator, Page } from '@playwright/test';
-import { getContent, type Lang } from '../support/content';
+import { BasePage } from './BasePage';
+import type { Lang } from '../support/content';
 
 export const SECTION_IDS = ['top', 'fit', 'approach', 'work', 'toolkit', 'history', 'contact'] as const;
 
-export class HomePage {
-  readonly common: ReturnType<typeof getContent>['common'];
-  readonly home: ReturnType<typeof getContent>['home'];
+export class HomePage extends BasePage {
+  readonly home: BasePage['content']['home'];
 
-  constructor(readonly page: Page, readonly lang: Lang) {
-    ({ common: this.common, home: this.home } = getContent(lang));
-  }
-
-  async goto() {
-    await this.page.goto(`/${this.lang}/`);
-  }
-
-  get mainNav(): Locator {
-    return this.page.getByRole('navigation', { name: this.common.nav.label });
-  }
-
-  get heading(): Locator {
-    return this.page.getByRole('heading', { level: 1 });
-  }
-
-  languageLink(lang: Lang): Locator {
-    return this.page.getByRole('group', { name: this.common.language.label }).getByRole('link', { name: this.common.language[lang], exact: true });
-  }
-
-  get themeToggle(): Locator {
-    return this.page.getByRole('button', { name: new RegExp(`^(${this.common.theme.toDark}|${this.common.theme.toLight})$`) });
-  }
-
-  navLink(name: string): Locator {
-    return this.mainNav.getByRole('link', { name, exact: true });
+  constructor(page: Page, lang: Lang) {
+    super(page, lang, '/');
+    this.home = this.content.home;
   }
 
   section(id: (typeof SECTION_IDS)[number]): Locator {
     return this.page.locator(`#${id}`);
   }
 
-  theme(): Promise<string | undefined> {
-    return this.page.evaluate(() => document.documentElement.dataset.theme);
+  // Spec terminal
+  get terminal(): Locator {
+    return this.page.getByRole('group', { name: this.home.terminal.label });
+  }
+  get terminalLines(): Locator {
+    return this.terminal.getByRole('listitem');
+  }
+  get rerun(): Locator {
+    return this.page.getByRole('button', { name: this.home.terminal.rerun });
+  }
+  get passingCount(): Locator {
+    return this.page.locator('[data-passing]');
+  }
+
+  // Fit check
+  roleButton(label: string): Locator {
+    return this.page.getByRole('group', { name: this.home.fit.groupLabel }).getByRole('button', { name: label, exact: true });
+  }
+  get visibleRolePanel(): Locator {
+    return this.page.locator('#fit [data-panel]:visible');
   }
 }

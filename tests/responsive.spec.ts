@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { HomePage } from './pages/HomePage';
 import { languages } from './support/content';
+import { PAGES } from './support/pages';
 
 const VIEWPORTS = [
   { name: 'phone', width: 390, height: 844 },
@@ -11,20 +11,21 @@ const VIEWPORTS = [
 
 const MIN_TARGET = 44;
 
+for (const { name, create } of PAGES) {
 for (const vp of VIEWPORTS) {
   for (const lang of languages) {
-    test.describe(`Home at ${vp.width}px (${vp.name}, ${lang})`, () => {
+    test.describe(`${name} at ${vp.width}px (${vp.name}, ${lang})`, () => {
       test.use({ viewport: { width: vp.width, height: vp.height }, reducedMotion: 'reduce' });
 
       test('has no horizontal scrolling', async ({ page }) => {
-        const home = new HomePage(page, lang);
+        const home = create(page, lang);
         await home.goto();
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(0);
       });
 
       test(`every link and button is at least ${MIN_TARGET}px tall`, async ({ page }) => {
-        const home = new HomePage(page, lang);
+        const home = create(page, lang);
         await home.goto();
         const small = await page.evaluate((min) => {
           const out: string[] = [];
@@ -40,11 +41,12 @@ for (const vp of VIEWPORTS) {
       });
 
       test('the primary actions are visible without scrolling', async ({ page }) => {
-        const home = new HomePage(page, lang);
+        const home = create(page, lang);
         await home.goto();
         await expect(home.heading).toBeInViewport();
         await expect(home.themeToggle).toBeInViewport();
       });
     });
   }
+}
 }

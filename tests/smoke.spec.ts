@@ -80,7 +80,7 @@ for (const lang of languages) {
       await expect(home.rangeSection.getByRole('img')).toHaveCount(0);
     });
 
-    test('contact section links to the email address and LinkedIn profile', async ({ page }) => {
+    test('contact section links to the email address, LinkedIn and GitHub', async ({ page }) => {
       const home = new HomePage(page, lang);
       await home.goto();
       const contact = home.section('contact');
@@ -88,6 +88,8 @@ for (const lang of languages) {
         .toHaveAttribute('href', `mailto:${site.links.email}`);
       await expect(contact.getByRole('link', { name: home.home.contact.linkedin }))
         .toHaveAttribute('href', site.links.linkedin);
+      await expect(contact.getByRole('link', { name: home.home.contact.github }))
+        .toHaveAttribute('href', site.links.github);
     });
 
     test('menu links scroll to their sections', async ({ page }) => {

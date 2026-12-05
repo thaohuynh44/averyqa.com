@@ -123,7 +123,7 @@ export const framework: FrameworkContent = {
     "metrics": [
       {
         "label": "THỜI GIAN REGRESSION",
-        "value": "[TRƯỚC] → [SAU]"
+        "value": "Thủ công → mỗi lần phát hành"
       },
       {
         "label": "SẢN PHẨM ĐƯỢC BAO PHỦ",
@@ -131,7 +131,7 @@ export const framework: FrameworkContent = {
       },
       {
         "label": "LỖI REGRESSION LỌT RA",
-        "value": "[TRƯỚC] → [SAU]"
+        "value": "Lặp lại → phát hiện sớm"
       }
     ],
     "ctaHome": "← Tất cả test case",

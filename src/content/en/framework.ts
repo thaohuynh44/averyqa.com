@@ -123,7 +123,7 @@ export const framework: FrameworkContent = {
     "metrics": [
       {
         "label": "REGRESSION RUN",
-        "value": "[BEFORE] → [AFTER]"
+        "value": "Manual → every release"
       },
       {
         "label": "PRODUCTS COVERED",
@@ -131,7 +131,7 @@ export const framework: FrameworkContent = {
       },
       {
         "label": "ESCAPED REGRESSIONS",
-        "value": "[BEFORE] → [AFTER]"
+        "value": "Recurring → caught early"
       }
     ],
     "ctaHome": "← All test cases",

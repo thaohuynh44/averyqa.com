@@ -13,6 +13,9 @@ export class FrameworkPage extends BasePage {
   get backLink(): Locator {
     return this.page.getByRole('link', { name: this.t.hero.back });
   }
+  get architectureSection(): Locator {
+    return this.page.getByRole('region', { name: this.t.architecture.heading });
+  }
   get layers(): Locator {
     return this.page.getByRole('list', { name: this.t.architecture.layersLabel }).getByRole('listitem');
   }

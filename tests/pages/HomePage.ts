@@ -16,6 +16,23 @@ export class HomePage extends BasePage {
     return this.page.locator(`#${id}`);
   }
 
+  get rangeSection(): Locator {
+    return this.page.getByRole('region', { name: this.home.range.heading });
+  }
+  testCase(id: string): Locator {
+    const c = this.home.work.cases.find((x) => x.id === id);
+    if (!c) throw new Error(`No test case ${id} in content`);
+    return this.page.getByRole('article', { name: c.title });
+  }
+
+  /** Accessible names of every illustration on the page: the hero plus one per test case. */
+  get illustrationLabels(): string[] {
+    return [this.home.hero.illustrationLabel, ...this.home.work.cases.map((c) => c.sceneLabel)];
+  }
+  illustration(label: string): Locator {
+    return this.page.getByRole('img', { name: label, exact: true });
+  }
+
   // Spec terminal
   get terminal(): Locator {
     return this.page.getByRole('group', { name: this.home.terminal.label });

@@ -58,6 +58,27 @@ for (const lang of languages) {
       for (const id of SECTION_IDS) await expect(home.section(id)).toBeVisible();
     });
 
+    test('every illustration is an image with a name in this language', async ({ page }) => {
+      const home = new HomePage(page, lang);
+      await home.goto();
+      const labels = home.illustrationLabels;
+      expect(labels).toHaveLength(6);
+      for (const label of labels) {
+        expect(label.trim()).not.toBe('');
+        const img = home.illustration(label);
+        await expect(img).toHaveCount(1);
+        await img.scrollIntoViewIfNeeded();
+        await expect(img).toBeVisible();
+        // A broken file still has a role and a name; make sure the picture really loaded.
+        const loaded = await img.evaluate((el) =>
+          el instanceof HTMLImageElement ? el.complete && el.naturalWidth > 0 : el.getBoundingClientRect().width > 0,
+        );
+        expect(loaded, label).toBe(true);
+      }
+      // Icon tiles are decoration and stay hidden from assistive technology.
+      await expect(home.rangeSection.getByRole('img')).toHaveCount(0);
+    });
+
     test('menu links scroll to their sections', async ({ page }) => {
       const home = new HomePage(page, lang);
       await home.goto();

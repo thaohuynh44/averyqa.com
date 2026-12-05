@@ -1,8 +1,11 @@
 ---
 import SpecTerminal from './SpecTerminal.astro';
 import type { HomeContent } from '../../content/types';
+import { inlineSvg } from '../../lib/svg';
+import workstation from '../../assets/illustrations/hero-workstation.theme.svg?raw';
 interface Props { hero: HomeContent['hero']; terminal: HomeContent['terminal'] }
 const { hero, terminal } = Astro.props;
+const illustration = inlineSvg(workstation, hero.illustrationLabel, 'workstation');
 ---
 <section id="top" class="container hero">
   <div class="copy">
@@ -16,7 +19,10 @@ const { hero, terminal } = Astro.props;
       <a href="#contact" class="btn btn-outline">{hero.ctaContact}</a>
     </div>
   </div>
-  <SpecTerminal t={terminal} />
+  <div class="visual">
+    <div class="art" set:html={illustration} />
+    <SpecTerminal t={terminal} />
+  </div>
 </section>
 
 <style>
@@ -37,9 +43,17 @@ const { hero, terminal } = Astro.props;
   .intro { font-size: 19px; line-height: 1.55; color: var(--body); max-width: 580px; }
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
 
+  /* Right column: illustration with the terminal overlapping its lower edge. */
+  .visual { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+  .art { width: 100%; max-width: 460px; }
+  .art :global(svg) { width: 100%; height: auto; display: block; }
+  .visual :global(.terminal) { width: 100%; margin-top: -96px; position: relative; }
+
   @media (max-width: 640px) {
     .hero { padding-block: 48px 56px; gap: 40px; }
     h1 { font-size: clamp(38px, 10vw, 44px); }
     .intro { font-size: 17px; }
+    /* The illustration scales down on phones; keep the overlap in proportion. */
+    .visual :global(.terminal) { margin-top: -64px; }
   }
 </style>

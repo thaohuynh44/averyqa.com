@@ -11,7 +11,8 @@ export const home: HomeContent = {
     "headline": "Tôi chủ động “phá” phần mềm, để người dùng của bạn không bao giờ phải gặp lỗi.",
     "intro": "Tôi là Avery Thao Huynh, QA Lead và Senior QA Engineer với gần 7 năm kinh nghiệm. Tôi xây dựng mảng QA từ con số không: chiến lược, quy trình, đội ngũ và các automation framework gắn kết tất cả lại với nhau. Tôi đã làm việc ở đủ loại môi trường, từ startup giai đoạn đầu đến scale-up và doanh nghiệp lớn, và luôn điều chỉnh cách làm cho phù hợp với từng nơi.",
     "ctaWork": "Xem các test case",
-    "ctaContact": "Liên hệ"
+    "ctaContact": "Liên hệ",
+    "illustrationLabel": "Minh hoạ isometric một góc làm việc QA: bàn có màn hình hiển thị các test đạt, tủ server chạy CI và một con bug bị úp dưới ly thuỷ tinh"
   },
   "terminal": {
     "label": "Lượt chạy spec: những việc Avery làm",
@@ -315,6 +316,8 @@ export const home: HomeContent = {
     "cases": [
       {
         "id": "tc-001",
+        "scene": "bakuun",
+        "sceneLabel": "Minh hoạ isometric một khách sạn với vali và thẻ đặt phòng, được bảo vệ bởi dấu tích xanh",
         "meta": "TC-001 · BAKUUN · 2026–NAY",
         "title": "Xây lại QA từ đầu cho một nền tảng du lịch B2B toàn cầu",
         "tags": [
@@ -330,6 +333,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-002",
+        "scene": "aevice",
+        "sceneLabel": "Minh hoạ isometric cảm biến đeo trên người gửi tín hiệu Bluetooth đến điện thoại và máy chủ backend",
         "meta": "TC-002 · AEVICE HEALTH · 2026–NAY",
         "title": "QA duy nhất cho ống nghe đeo được đạt chuẩn FDA",
         "tags": [
@@ -344,6 +349,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-003",
+        "scene": "woven",
+        "sceneLabel": "Minh hoạ isometric một khu phố với các toà nhà, con đường và chiếc xe màu xanh, phía trước là cửa sổ đăng nhập",
         "meta": "TC-003 · WOVEN BY TOYOTA · 2026",
         "title": "Automation E2E cho các ứng dụng của Toyota Woven City",
         "tags": [
@@ -358,6 +365,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-004",
+        "scene": "netwealth",
+        "sceneLabel": "Minh hoạ isometric bảng điều khiển tài chính với biểu đồ cột, đồng hồ đo tải và cổng phát hành màu xanh",
         "meta": "TC-004 · NETWEALTH · 2025–26",
         "title": "Shift-left chất lượng cho dự án xây lại nền tảng quản lý tài sản",
         "tags": [
@@ -373,6 +382,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-005",
+        "scene": "watt",
+        "sceneLabel": "Minh hoạ isometric trụ sạc xe điện cắm vào chiếc xe đang đỗ, kèm ứng dụng điện thoại và dấu tích xanh",
         "meta": "TC-005 · WATT · 2024–25",
         "title": "Dẫn dắt automation cho nền tảng sạc xe điện",
         "tags": [

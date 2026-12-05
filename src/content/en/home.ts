@@ -11,7 +11,8 @@ export const home: HomeContent = {
     "headline": "I break software on purpose, so your users never have to.",
     "intro": "I’m Avery Thao Huynh, a QA Lead and Senior QA Engineer with nearly 7 years of experience. I build QA functions from the ground up: strategy, process, teams and the automation frameworks that hold it all together. I’ve worked across the whole range of environments, from early-stage startups to scale-ups and large enterprises, and I adapt how I work to each one.",
     "ctaWork": "See the test cases",
-    "ctaContact": "Get in touch"
+    "ctaContact": "Get in touch",
+    "illustrationLabel": "Isometric illustration of a QA workstation: a desk with a monitor showing passing tests, a server rack running CI, and a bug caught under a glass"
   },
   "terminal": {
     "label": "Spec run: what Avery does",
@@ -315,6 +316,8 @@ export const home: HomeContent = {
     "cases": [
       {
         "id": "tc-001",
+        "scene": "bakuun",
+        "sceneLabel": "Isometric hotel with a suitcase and booking card, protected by a green check",
         "meta": "TC-001 · BAKUUN · 2026–NOW",
         "title": "Rebuilding QA from scratch for a global B2B travel platform",
         "tags": [
@@ -330,6 +333,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-002",
+        "scene": "aevice",
+        "sceneLabel": "Isometric wearable sensor sending a Bluetooth signal to a phone and a backend server",
         "meta": "TC-002 · AEVICE HEALTH · 2026–NOW",
         "title": "Sole QA for an FDA-cleared wearable stethoscope",
         "tags": [
@@ -344,6 +349,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-003",
+        "scene": "woven",
+        "sceneLabel": "Isometric city block with buildings, a road and a green car, with a login window floating in front",
         "meta": "TC-003 · WOVEN BY TOYOTA · 2026",
         "title": "E2E automation for the apps of Toyota Woven City",
         "tags": [
@@ -358,6 +365,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-004",
+        "scene": "netwealth",
+        "sceneLabel": "Isometric finance dashboard with a bar chart, a load gauge and a green release gate",
         "meta": "TC-004 · NETWEALTH · 2025–26",
         "title": "Shift-left quality for a wealth platform rebuild",
         "tags": [
@@ -373,6 +382,8 @@ export const home: HomeContent = {
       },
       {
         "id": "tc-005",
+        "scene": "watt",
+        "sceneLabel": "Isometric EV charger plugged into a parked car, with a phone app and a green check",
         "meta": "TC-005 · WATT · 2024–25",
         "title": "Leading automation for an EV charging platform",
         "tags": [

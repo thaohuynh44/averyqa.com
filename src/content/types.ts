@@ -42,8 +42,14 @@ export interface Role {
   cases: CaseLink[];
 }
 
+export type CaseScene = 'bakuun' | 'aevice' | 'woven' | 'netwealth' | 'watt';
+
 export interface TestCase {
   id: string;
+  /** Illustration file: src/assets/illustrations/case-<scene>.dark.svg */
+  scene: CaseScene;
+  /** Accessible name of the illustration. */
+  sceneLabel: string;
   meta: string;
   title: string;
   tags: string[];
@@ -56,7 +62,15 @@ export interface TestCase {
 
 export interface HomeContent {
   meta: { title: string; description: string };
-  hero: { status: string; headline: string; intro: string; ctaWork: string; ctaContact: string };
+  hero: {
+    status: string;
+    headline: string;
+    intro: string;
+    ctaWork: string;
+    ctaContact: string;
+    /** Accessible name of the workstation illustration. */
+    illustrationLabel: string;
+  };
   terminal: {
     label: string;
     filename: string;

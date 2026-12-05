@@ -15,6 +15,7 @@ export interface CommonContent {
     liveQa: string;
     history: string;
     downloadCv: string;
+    contact: string;
   };
   language: { label: string; en: string; vi: string; enName: string; viName: string };
   theme: { toDark: string; toLight: string };
@@ -130,5 +131,90 @@ export interface HomeContent {
     github: string;
     cv: string;
     note: string;
+  };
+}
+
+export interface FrameworkContent {
+  meta: { title: string; description: string };
+  hero: {
+    back: string;
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    facts: { term: string; value: string }[];
+  };
+  architecture: {
+    eyebrow: string;
+    heading: string;
+    layersLabel: string;
+    layers: { tag: string; name: string; text: string; highlight?: boolean }[];
+    loops: { label: string; steps: string[] }[];
+  };
+  structure: {
+    eyebrow: string;
+    heading: string;
+    treeLabel: string;
+    /** Repo tree, one line per entry; a note follows two or more spaces. */
+    tree: string;
+    decisions: { id: string; title: string; text: string }[];
+  };
+  example: {
+    eyebrow: string;
+    heading: string;
+    text: string;
+    codeLabel: string;
+    code: string;
+  };
+  results: {
+    eyebrow: string;
+    metrics: { label: string; value: string }[];
+    ctaHome: string;
+    ctaQuality: string;
+  };
+}
+
+export type RunStatus = 'pass' | 'retry' | 'fail';
+export type SuiteId = 'smoke' | 'a11y' | 'visual' | 'responsive' | 'interactions' | 'links';
+export type LighthouseKey = 'performance' | 'accessibility' | 'bestPractices' | 'seo';
+
+export interface QualityContent {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; heading: string; intro: string; sampleBadge: string };
+  latest: {
+    label: string;
+    passed: string;
+    failed: string;
+    flaky: string;
+    duration: string;
+    headlines: Record<RunStatus, string>;
+    /** Prefix for a run id in text, e.g. "run #" → "run #147". */
+    runPrefix: string;
+    blockingSuffix: string;
+  };
+  history: {
+    heading: string;
+    legend: Record<RunStatus, string>;
+    groupLabel: string;
+    /** Prefix for a run's button label, e.g. "Run #" → "Run #147, passed". */
+    runLabelPrefix: string;
+    showing: string;
+    clickRun: string;
+  };
+  suites: {
+    heading: string;
+    status: string;
+    passedSuffix: string;
+    items: Record<SuiteId, { name: string; desc: string }>;
+  };
+  lighthouse: {
+    eyebrow: string;
+    heading: string;
+    labels: Record<LighthouseKey, string>;
+  };
+  how: {
+    heading: string;
+    steps: { label: string; name: string; text: string }[];
+    ctaContact: string;
+    ctaFramework: string;
   };
 }

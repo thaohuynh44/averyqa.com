@@ -11,7 +11,8 @@ export const common: CommonContent = {
     "framework": "Framework",
     "liveQa": "Live QA",
     "history": "History",
-    "downloadCv": "Download CV"
+    "downloadCv": "Download CV",
+    "contact": "Get in touch"
   },
   "language": {
     "label": "Language",

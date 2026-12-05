@@ -1,16 +1,30 @@
-import { languages, type Lang, type CommonContent, type HomeContent } from '../content/types';
+import {
+  languages,
+  type Lang,
+  type CommonContent,
+  type HomeContent,
+  type FrameworkContent,
+  type QualityContent,
+} from '../content/types';
 import { common as enCommon } from '../content/en/common';
 import { home as enHome } from '../content/en/home';
+import { framework as enFramework } from '../content/en/framework';
+import { quality as enQuality } from '../content/en/quality';
 import { common as viCommon } from '../content/vi/common';
 import { home as viHome } from '../content/vi/home';
+import { framework as viFramework } from '../content/vi/framework';
+import { quality as viQuality } from '../content/vi/quality';
 
 export { languages, type Lang };
 export const defaultLang: Lang = 'en';
 
 const content = {
-  en: { common: enCommon, home: enHome },
-  vi: { common: viCommon, home: viHome },
-} satisfies Record<Lang, { common: CommonContent; home: HomeContent }>;
+  en: { common: enCommon, home: enHome, framework: enFramework, quality: enQuality },
+  vi: { common: viCommon, home: viHome, framework: viFramework, quality: viQuality },
+} satisfies Record<
+  Lang,
+  { common: CommonContent; home: HomeContent; framework: FrameworkContent; quality: QualityContent }
+>;
 
 export function isLang(value: unknown): value is Lang {
   return typeof value === 'string' && (languages as readonly string[]).includes(value);

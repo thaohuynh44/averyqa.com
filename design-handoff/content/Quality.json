@@ -1,0 +1,324 @@
+{
+  "page": "Quality",
+  "note": "strings[].key matches {{ t.<key> }} in design/Quality.dc.html. data holds the content the page builds in code (roles, spec lines, suites...).",
+  "strings": [
+    {
+      "key": "k0",
+      "en": "Home",
+      "vi": "Trang chủ"
+    },
+    {
+      "key": "k1",
+      "en": "Get in touch",
+      "vi": "Liên hệ"
+    },
+    {
+      "key": "k2",
+      "en": "LIVE QA · THIS SITE’S OWN TEST RESULTS",
+      "vi": "LIVE QA · KẾT QUẢ TEST CỦA CHÍNH TRANG NÀY"
+    },
+    {
+      "key": "k3",
+      "en": "This portfolio tests itself.",
+      "vi": "Portfolio này tự kiểm thử chính nó."
+    },
+    {
+      "key": "k4",
+      "en": "Every push runs a Playwright suite in GitHub Actions: functional, accessibility, visual, responsive and performance checks. Here is the latest run, exactly as CI reported it.",
+      "vi": "Mỗi lần push đều chạy bộ test Playwright trên GitHub Actions: chức năng, khả năng truy cập, giao diện, responsive và hiệu năng. Đây là lần chạy gần nhất, đúng như CI báo cáo."
+    },
+    {
+      "key": "k5",
+      "en": "SAMPLE DATA · replaced by CI results at build time",
+      "vi": "DỮ LIỆU MẪU · được thay bằng kết quả CI khi build"
+    },
+    {
+      "key": "k6",
+      "en": "PASSED",
+      "vi": "ĐẠT"
+    },
+    {
+      "key": "k7",
+      "en": "FAILED",
+      "vi": "LỖI"
+    },
+    {
+      "key": "k8",
+      "en": "FLAKY",
+      "vi": "CHẬP CHỜN"
+    },
+    {
+      "key": "k9",
+      "en": "DURATION",
+      "vi": "THỜI GIAN"
+    },
+    {
+      "key": "k10",
+      "en": "Last 20 runs",
+      "vi": "20 lần chạy gần nhất"
+    },
+    {
+      "key": "k11",
+      "en": "passed",
+      "vi": "đạt"
+    },
+    {
+      "key": "k12",
+      "en": "passed on retry",
+      "vi": "đạt sau khi chạy lại"
+    },
+    {
+      "key": "k13",
+      "en": "failed",
+      "vi": "lỗi"
+    },
+    {
+      "key": "k14",
+      "en": "Suites",
+      "vi": "Các bộ test"
+    },
+    {
+      "key": "k15",
+      "en": "LIGHTHOUSE · MOBILE",
+      "vi": "LIGHTHOUSE · DI ĐỘNG"
+    },
+    {
+      "key": "k16",
+      "en": "A release fails if any score drops below 90.",
+      "vi": "Bản phát hành bị chặn nếu bất kỳ điểm nào dưới 90."
+    },
+    {
+      "key": "k17",
+      "en": "How it works",
+      "vi": "Cách hoạt động"
+    },
+    {
+      "key": "k18",
+      "en": "STEP 1",
+      "vi": "BƯỚC 1"
+    },
+    {
+      "key": "k19",
+      "en": "Push to main",
+      "vi": "Push lên main"
+    },
+    {
+      "key": "k20",
+      "en": "Every change to this site triggers a GitHub Actions workflow.",
+      "vi": "Mọi thay đổi trên trang đều kích hoạt một workflow GitHub Actions."
+    },
+    {
+      "key": "k21",
+      "en": "STEP 2",
+      "vi": "BƯỚC 2"
+    },
+    {
+      "key": "k22",
+      "en": "Run every suite",
+      "vi": "Chạy mọi bộ test"
+    },
+    {
+      "key": "k23",
+      "en": "Playwright, axe-core and Lighthouse test the built site in Docker.",
+      "vi": "Playwright, axe-core và Lighthouse kiểm thử bản build trong Docker."
+    },
+    {
+      "key": "k24",
+      "en": "STEP 3",
+      "vi": "BƯỚC 3"
+    },
+    {
+      "key": "k25",
+      "en": "Gate the deploy",
+      "vi": "Kiểm soát deploy"
+    },
+    {
+      "key": "k26",
+      "en": "Only a green run deploys, and its results are published to this page.",
+      "vi": "Chỉ lần chạy xanh mới được deploy, và kết quả được đăng lên trang này."
+    },
+    {
+      "key": "k27",
+      "en": "Want this for your product? Let’s talk",
+      "vi": "Muốn điều này cho sản phẩm của bạn? Hãy trao đổi"
+    },
+    {
+      "key": "k28",
+      "en": "Read the framework deep-dive",
+      "vi": "Đọc phân tích chi tiết framework"
+    },
+    {
+      "key": "k29",
+      "en": "Built, then tested. Obviously.",
+      "vi": "Xây xong, rồi test. Dĩ nhiên rồi."
+    }
+  ],
+  "data": {
+    "en": {
+      "suites": [
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Smoke",
+          "desc": "Every page loads, navigation and anchors work.",
+          "count": "12 / 12 passed",
+          "status": "PASS"
+        },
+        {
+          "tool": "AXE-CORE",
+          "name": "Accessibility",
+          "desc": "WCAG 2.2 AA rules on every page.",
+          "count": "8 / 8 passed",
+          "status": "PASS"
+        },
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Visual regression",
+          "desc": "Screenshot diffs against the approved baseline.",
+          "count": "9 / 9 passed",
+          "status": "PASS"
+        },
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Responsive",
+          "desc": "Phone, tablet and desktop viewports.",
+          "count": "9 / 9 passed",
+          "status": "PASS"
+        },
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Interactions",
+          "desc": "Fit check, test-run replay and run picker.",
+          "count": "6 / 6 passed",
+          "status": "PASS"
+        },
+        {
+          "tool": "LINKINATOR",
+          "name": "Broken links",
+          "desc": "Every internal and external link resolves.",
+          "count": "4 / 4 passed",
+          "status": "PASS"
+        }
+      ],
+      "scores": [
+        {
+          "label": "Performance",
+          "value": "98",
+          "aria": "Performance 98 / 100",
+          "dash": "307.9 314.2"
+        },
+        {
+          "label": "Accessibility",
+          "value": "100",
+          "aria": "Accessibility 100 / 100",
+          "dash": "314.2 314.2"
+        },
+        {
+          "label": "Best practices",
+          "value": "100",
+          "aria": "Best practices 100 / 100",
+          "dash": "314.2 314.2"
+        },
+        {
+          "label": "SEO",
+          "value": "100",
+          "aria": "SEO 100 / 100",
+          "dash": "314.2 314.2"
+        }
+      ],
+      "run": {
+        "id": "run #147",
+        "headline": "All checks passing",
+        "meta": "run #147 · main · 0 blocking issues",
+        "passed": "48",
+        "failed": "0",
+        "flaky": "0",
+        "duration": "2m 34s"
+      },
+      "showing": "Showing",
+      "clickRun": "click a run to inspect it"
+    },
+    "vi": {
+      "suites": [
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Smoke",
+          "desc": "Mọi trang đều tải được, điều hướng và liên kết neo hoạt động.",
+          "count": "12 / 12 đạt",
+          "status": "ĐẠT"
+        },
+        {
+          "tool": "AXE-CORE",
+          "name": "Khả năng truy cập",
+          "desc": "Quy tắc WCAG 2.2 AA trên mọi trang.",
+          "count": "8 / 8 đạt",
+          "status": "ĐẠT"
+        },
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Hồi quy giao diện",
+          "desc": "So sánh ảnh chụp với bản chuẩn đã duyệt.",
+          "count": "9 / 9 đạt",
+          "status": "ĐẠT"
+        },
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Responsive",
+          "desc": "Khung nhìn điện thoại, máy tính bảng và desktop.",
+          "count": "9 / 9 đạt",
+          "status": "ĐẠT"
+        },
+        {
+          "tool": "PLAYWRIGHT",
+          "name": "Tương tác",
+          "desc": "Mức độ phù hợp, chạy lại test và chọn lần chạy.",
+          "count": "6 / 6 đạt",
+          "status": "ĐẠT"
+        },
+        {
+          "tool": "LINKINATOR",
+          "name": "Liên kết hỏng",
+          "desc": "Mọi liên kết trong và ngoài đều hoạt động.",
+          "count": "4 / 4 đạt",
+          "status": "ĐẠT"
+        }
+      ],
+      "scores": [
+        {
+          "label": "Hiệu năng",
+          "value": "98",
+          "aria": "Hiệu năng 98 / 100",
+          "dash": "307.9 314.2"
+        },
+        {
+          "label": "Truy cập",
+          "value": "100",
+          "aria": "Truy cập 100 / 100",
+          "dash": "314.2 314.2"
+        },
+        {
+          "label": "Thực hành tốt",
+          "value": "100",
+          "aria": "Thực hành tốt 100 / 100",
+          "dash": "314.2 314.2"
+        },
+        {
+          "label": "SEO",
+          "value": "100",
+          "aria": "SEO 100 / 100",
+          "dash": "314.2 314.2"
+        }
+      ],
+      "run": {
+        "id": "lần chạy #147",
+        "headline": "Tất cả kiểm tra đều đạt",
+        "meta": "lần chạy #147 · main · 0 lỗi chặn",
+        "passed": "48",
+        "failed": "0",
+        "flaky": "0",
+        "duration": "2m 34s"
+      },
+      "showing": "Đang xem",
+      "clickRun": "bấm vào một lần chạy để xem chi tiết"
+    }
+  }
+}

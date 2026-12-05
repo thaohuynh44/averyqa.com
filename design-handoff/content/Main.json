@@ -1,0 +1,975 @@
+{
+  "page": "Main",
+  "note": "strings[].key matches {{ t.<key> }} in design/Main.dc.html. data holds the content the page builds in code (roles, spec lines, suites...).",
+  "strings": [
+    {
+      "key": "k0",
+      "en": "Approach",
+      "vi": "Phương pháp"
+    },
+    {
+      "key": "k1",
+      "en": "Work",
+      "vi": "Dự án"
+    },
+    {
+      "key": "k2",
+      "en": "History",
+      "vi": "Kinh nghiệm"
+    },
+    {
+      "key": "k3",
+      "en": "Download CV",
+      "vi": "Tải CV"
+    },
+    {
+      "key": "k4",
+      "en": "STATUS: OPEN TO REMOTE ROLES · HO CHI MINH CITY, VN",
+      "vi": "TRẠNG THÁI: SẴN SÀNG LÀM VIỆC TỪ XA · TP. HỒ CHÍ MINH"
+    },
+    {
+      "key": "k5",
+      "en": "I break software on purpose, so your users never have to.",
+      "vi": "Tôi chủ động “phá” phần mềm, để người dùng của bạn không bao giờ phải gặp lỗi."
+    },
+    {
+      "key": "k6",
+      "en": "I’m Avery Thao Huynh, a QA Lead and Senior QA Engineer with nearly 7 years of experience. I build QA functions from the ground up: strategy, process, teams and the automation frameworks that hold it all together. I’ve worked across the whole range of environments, from early-stage startups to scale-ups and large enterprises, and I adapt how I work to each one.",
+      "vi": "Tôi là Avery Thao Huynh, QA Lead và Senior QA Engineer với gần 7 năm kinh nghiệm. Tôi xây dựng mảng QA từ con số không: chiến lược, quy trình, đội ngũ và các automation framework gắn kết tất cả lại với nhau. Tôi đã làm việc ở đủ loại môi trường, từ startup giai đoạn đầu đến scale-up và doanh nghiệp lớn, và luôn điều chỉnh cách làm cho phù hợp với từng nơi."
+    },
+    {
+      "key": "k7",
+      "en": "See the test cases",
+      "vi": "Xem các test case"
+    },
+    {
+      "key": "k8",
+      "en": "Get in touch",
+      "vi": "Liên hệ"
+    },
+    {
+      "key": "k9",
+      "en": "Re-run",
+      "vi": "Chạy lại"
+    },
+    {
+      "key": "k10",
+      "en": "▍ running…",
+      "vi": "▍ đang chạy…"
+    },
+    {
+      "key": "k11",
+      "en": "0 failing",
+      "vi": "0 lỗi"
+    },
+    {
+      "key": "k12",
+      "en": "0 flaky",
+      "vi": "0 chập chờn"
+    },
+    {
+      "key": "k13",
+      "en": "EXPERIENCE",
+      "vi": "KINH NGHIỆM"
+    },
+    {
+      "key": "k14",
+      "en": "~7 years",
+      "vi": "~7 năm"
+    },
+    {
+      "key": "k15",
+      "en": "CURRENT ROLE",
+      "vi": "VAI TRÒ HIỆN TẠI"
+    },
+    {
+      "key": "k16",
+      "en": "ENVIRONMENTS",
+      "vi": "MÔI TRƯỜNG"
+    },
+    {
+      "key": "k17",
+      "en": "WORK MODE",
+      "vi": "HÌNH THỨC"
+    },
+    {
+      "key": "k18",
+      "en": "Remote · UTC+7",
+      "vi": "Từ xa · UTC+7"
+    },
+    {
+      "key": "k19",
+      "en": "LANGUAGES",
+      "vi": "NGÔN NGỮ"
+    },
+    {
+      "key": "k20",
+      "en": "English · Vietnamese",
+      "vi": "Tiếng Anh · Tiếng Việt"
+    },
+    {
+      "key": "k21",
+      "en": "Tested in every kind of environment.",
+      "vi": "Đã kiểm chứng ở mọi loại môi trường."
+    },
+    {
+      "key": "k22",
+      "en": "TEAM SIZE · PROCESS MATURITY →",
+      "vi": "QUY MÔ ĐỘI · MỨC ĐỘ QUY TRÌNH →"
+    },
+    {
+      "key": "k23",
+      "en": "STARTUP",
+      "vi": "STARTUP"
+    },
+    {
+      "key": "k24",
+      "en": "Often the first or only QA. Build lean process and automation from zero, and move at product speed.",
+      "vi": "Thường là QA đầu tiên hoặc duy nhất. Xây quy trình gọn nhẹ và automation từ con số không, theo kịp tốc độ sản phẩm."
+    },
+    {
+      "key": "k25",
+      "en": "SCALE-UP",
+      "vi": "SCALE-UP"
+    },
+    {
+      "key": "k26",
+      "en": "Bring structure as teams and products grow: SOPs, hiring, regression suites and release gates.",
+      "vi": "Tạo nền nếp khi đội ngũ và sản phẩm lớn dần: SOP, tuyển dụng, bộ regression và cổng kiểm soát phát hành."
+    },
+    {
+      "key": "k27",
+      "en": "ENTERPRISE",
+      "vi": "DOANH NGHIỆP LỚN"
+    },
+    {
+      "key": "k28",
+      "en": "Deliver inside mature processes, compliance and distributed teams, with systems that run at scale.",
+      "vi": "Làm việc trong quy trình trưởng thành, yêu cầu tuân thủ và đội ngũ phân tán, với hệ thống vận hành ở quy mô lớn."
+    },
+    {
+      "key": "k29",
+      "en": "FINTECH",
+      "vi": "FINTECH"
+    },
+    {
+      "key": "k30",
+      "en": "BANKING",
+      "vi": "NGÂN HÀNG"
+    },
+    {
+      "key": "k31",
+      "en": "INSURANCE",
+      "vi": "BẢO HIỂM"
+    },
+    {
+      "key": "k32",
+      "en": "MEDTECH",
+      "vi": "Y TẾ"
+    },
+    {
+      "key": "k33",
+      "en": "EV CHARGING",
+      "vi": "SẠC XE ĐIỆN"
+    },
+    {
+      "key": "k34",
+      "en": "TRAVEL",
+      "vi": "DU LỊCH"
+    },
+    {
+      "key": "k35",
+      "en": "HOSPITALITY",
+      "vi": "KHÁCH SẠN"
+    },
+    {
+      "key": "k36",
+      "en": "AUTOMOTIVE",
+      "vi": "Ô TÔ"
+    },
+    {
+      "key": "k37",
+      "en": "PAYMENTS",
+      "vi": "THANH TOÁN"
+    },
+    {
+      "key": "k38",
+      "en": "00 — FIT CHECK",
+      "vi": "00 — MỨC ĐỘ PHÙ HỢP"
+    },
+    {
+      "key": "k39",
+      "en": "What are you hiring for?",
+      "vi": "Bạn đang tuyển vị trí nào?"
+    },
+    {
+      "key": "k40",
+      "en": "EVIDENCE",
+      "vi": "MINH CHỨNG"
+    },
+    {
+      "key": "k41",
+      "en": "01 — APPROACH",
+      "vi": "01 — PHƯƠNG PHÁP"
+    },
+    {
+      "key": "k42",
+      "en": "How I rebuild quality: four phases, in order.",
+      "vi": "Cách tôi xây lại chất lượng: bốn giai đoạn, theo thứ tự."
+    },
+    {
+      "key": "k43",
+      "en": "The roadmap I use when a team’s QA needs rebuilding from scratch. Each phase earns the right to start the next.",
+      "vi": "Lộ trình tôi dùng khi mảng QA của một đội cần xây lại từ đầu. Mỗi giai đoạn phải hoàn thành mới mở ra giai đoạn tiếp theo."
+    },
+    {
+      "key": "k44",
+      "en": "PHASE 1",
+      "vi": "GIAI ĐOẠN 1"
+    },
+    {
+      "key": "k45",
+      "en": "Stabilize",
+      "vi": "Ổn định"
+    },
+    {
+      "key": "k46",
+      "en": "Assess the current state, stop the bleeding in production and put a baseline regression suite in place.",
+      "vi": "Đánh giá hiện trạng, chặn lỗi đang rò rỉ trên production và dựng bộ regression nền tảng."
+    },
+    {
+      "key": "k47",
+      "en": "PHASE 2",
+      "vi": "GIAI ĐOẠN 2"
+    },
+    {
+      "key": "k48",
+      "en": "Structure",
+      "vi": "Cấu trúc"
+    },
+    {
+      "key": "k49",
+      "en": "SOPs, test standards and a release-quality bar, plus the right people hired, onboarded and coached.",
+      "vi": "SOP, tiêu chuẩn kiểm thử và ngưỡng chất lượng phát hành, cùng việc tuyển, onboard và kèm cặp đúng người."
+    },
+    {
+      "key": "k50",
+      "en": "PHASE 3",
+      "vi": "GIAI ĐOẠN 3"
+    },
+    {
+      "key": "k51",
+      "en": "Automate",
+      "vi": "Tự động hoá"
+    },
+    {
+      "key": "k52",
+      "en": "A maintainable framework running in CI on every release, sped up by AI test agents.",
+      "vi": "Một framework dễ bảo trì chạy trong CI ở mỗi lần phát hành, được tăng tốc bởi AI test agent."
+    },
+    {
+      "key": "k53",
+      "en": "PHASE 4",
+      "vi": "GIAI ĐOẠN 4"
+    },
+    {
+      "key": "k54",
+      "en": "Govern",
+      "vi": "Quản trị"
+    },
+    {
+      "key": "k55",
+      "en": "Quality metrics, production monitoring and clear risk reporting, so stakeholders see the truth early.",
+      "vi": "Chỉ số chất lượng, giám sát production và báo cáo rủi ro rõ ràng, để các bên liên quan nắm sự thật từ sớm."
+    },
+    {
+      "key": "k56",
+      "en": "EXPLORATORY",
+      "vi": "KIỂM THỬ KHÁM PHÁ"
+    },
+    {
+      "key": "k57",
+      "en": "UNIT · owned with developers",
+      "vi": "UNIT · cùng developer phụ trách"
+    },
+    {
+      "key": "k58",
+      "en": "PERFORMANCE GATE · K6 · JMeter · Gatling",
+      "vi": "CỔNG HIỆU NĂNG · K6 · JMeter · Gatling"
+    },
+    {
+      "key": "k59",
+      "en": "fig. 1 — where each check should live",
+      "vi": "hình 1 — mỗi loại kiểm tra nên nằm ở đâu"
+    },
+    {
+      "key": "k60",
+      "en": "02 — SELECTED WORK",
+      "vi": "02 — DỰ ÁN TIÊU BIỂU"
+    },
+    {
+      "key": "k61",
+      "en": "Five projects, written up as test cases.",
+      "vi": "Năm dự án, viết dưới dạng test case."
+    },
+    {
+      "key": "k62",
+      "en": "5 cases · all passed",
+      "vi": "5 case · tất cả đạt"
+    },
+    {
+      "key": "k63",
+      "en": "TC-001 · BAKUUN · 2026–NOW",
+      "vi": "TC-001 · BAKUUN · 2026–NAY"
+    },
+    {
+      "key": "k64",
+      "en": "PASSED",
+      "vi": "ĐẠT"
+    },
+    {
+      "key": "k65",
+      "en": "Rebuilding QA from scratch for a global B2B travel platform",
+      "vi": "Xây lại QA từ đầu cho một nền tảng du lịch B2B toàn cầu"
+    },
+    {
+      "key": "k66",
+      "en": "GIVEN",
+      "vi": "CHO TRƯỚC"
+    },
+    {
+      "key": "k67",
+      "en": "A multi-product suite connecting hotels and travel buyers, with no structured QA and regression bugs recurring in production.",
+      "vi": "Một bộ nhiều sản phẩm kết nối khách sạn và bên mua du lịch, chưa có QA bài bản và lỗi regression lặp lại trên production."
+    },
+    {
+      "key": "k68",
+      "en": "WHEN",
+      "vi": "KHI"
+    },
+    {
+      "key": "k69",
+      "en": "I ran the Stabilize → Govern roadmap: wrote the SOPs, hired the QA team, built a Playwright framework in CI and an AI test agent workflow.",
+      "vi": "Tôi triển khai lộ trình Ổn định → Quản trị: viết SOP, tuyển đội QA, xây framework Playwright trong CI và quy trình AI test agent."
+    },
+    {
+      "key": "k70",
+      "en": "THEN",
+      "vi": "THÌ"
+    },
+    {
+      "key": "k71",
+      "en": "The first regression suite covering the whole product suite now runs on every release, and Sentry catches errors in production early.",
+      "vi": "Bộ regression đầu tiên bao phủ toàn bộ sản phẩm giờ chạy ở mỗi lần phát hành, và Sentry bắt lỗi production từ sớm."
+    },
+    {
+      "key": "k72",
+      "en": "Read the framework deep-dive →",
+      "vi": "Đọc phân tích chi tiết framework →"
+    },
+    {
+      "key": "k73",
+      "en": "TC-002 · AEVICE HEALTH · 2026–NOW",
+      "vi": "TC-002 · AEVICE HEALTH · 2026–NAY"
+    },
+    {
+      "key": "k74",
+      "en": "Sole QA for an FDA-cleared wearable stethoscope",
+      "vi": "QA duy nhất cho ống nghe đeo được đạt chuẩn FDA"
+    },
+    {
+      "key": "k75",
+      "en": "Medtech",
+      "vi": "Y tế"
+    },
+    {
+      "key": "k76",
+      "en": "A new product team building remote respiratory monitoring: an IoT sensor, mobile and web apps and backend, in a regulated medical-device setting.",
+      "vi": "Một đội sản phẩm mới xây hệ thống theo dõi hô hấp từ xa: cảm biến IoT, ứng dụng mobile, web và backend, trong môi trường thiết bị y tế có quản lý."
+    },
+    {
+      "key": "k77",
+      "en": "I defined a strategy for sensor-to-app data over Bluetooth through to the backend, and set up a lean QA process for a small team.",
+      "vi": "Tôi xây chiến lược kiểm thử luồng dữ liệu từ cảm biến qua Bluetooth đến ứng dụng và backend, và thiết lập quy trình QA gọn nhẹ cho đội nhỏ."
+    },
+    {
+      "key": "k78",
+      "en": "Quality is owned end to end, with test artifacts traceable to requirements and release risks reported clearly to the client.",
+      "vi": "Chất lượng được làm chủ từ đầu đến cuối, tài liệu kiểm thử truy vết được về yêu cầu và rủi ro phát hành được báo cáo rõ ràng cho khách hàng."
+    },
+    {
+      "key": "k79",
+      "en": "TC-003 · WOVEN BY TOYOTA · 2026",
+      "vi": "TC-003 · WOVEN BY TOYOTA · 2026"
+    },
+    {
+      "key": "k80",
+      "en": "E2E automation for the apps of Toyota Woven City",
+      "vi": "Automation E2E cho các ứng dụng của Toyota Woven City"
+    },
+    {
+      "key": "k81",
+      "en": "Automotive",
+      "vi": "Ô tô"
+    },
+    {
+      "key": "k82",
+      "en": "An e-commerce site and a group messaging and calendar app for residents, with SSO, GraphQL and embedded iframes.",
+      "vi": "Một website thương mại điện tử và ứng dụng nhắn tin nhóm, lịch cho cư dân, có SSO, GraphQL và iframe nhúng."
+    },
+    {
+      "key": "k83",
+      "en": "I built Page Object suites that handle Keycloak SSO, GraphQL interception and iframe scopes, running in Docker on GitHub Actions.",
+      "vi": "Tôi xây các bộ test Page Object xử lý Keycloak SSO, chặn bắt GraphQL và phạm vi iframe, chạy trong Docker trên GitHub Actions."
+    },
+    {
+      "key": "k84",
+      "en": "Fewer flaky tests and a more reliable pipeline, through stable locators, isolated test data and retry analysis.",
+      "vi": "Ít test chập chờn hơn và pipeline ổn định hơn, nhờ locator bền vững, dữ liệu test tách biệt và phân tích retry."
+    },
+    {
+      "key": "k85",
+      "en": "TC-004 · NETWEALTH · 2025–26",
+      "vi": "TC-004 · NETWEALTH · 2025–26"
+    },
+    {
+      "key": "k86",
+      "en": "Shift-left quality for a wealth platform rebuild",
+      "vi": "Shift-left chất lượng cho dự án xây lại nền tảng quản lý tài sản"
+    },
+    {
+      "key": "k87",
+      "en": "A complete UI redevelopment and backend refactor of the Portfolio feature, on a microservice architecture.",
+      "vi": "Phát triển lại toàn bộ giao diện và refactor backend cho tính năng Portfolio, trên kiến trúc microservice."
+    },
+    {
+      "key": "k88",
+      "en": "I reviewed requirements and designs before code, built the regression framework from the ground up and made K6 load tests a release gate.",
+      "vi": "Tôi review yêu cầu và thiết kế trước khi code, xây framework regression từ đầu và đưa load test K6 thành cổng kiểm soát phát hành."
+    },
+    {
+      "key": "k89",
+      "en": "Less rework in QA and much less manual regression each sprint. GitHub Copilot now drafts test cases, page objects and test data, and the team shares my prompt patterns.",
+      "vi": "Ít phải làm lại trong QA và giảm mạnh regression thủ công mỗi sprint. GitHub Copilot giờ soạn nháp test case, page object và dữ liệu test, và cả đội dùng chung các mẫu prompt của tôi."
+    },
+    {
+      "key": "k90",
+      "en": "TC-005 · WATT · 2024–25",
+      "vi": "TC-005 · WATT · 2024–25"
+    },
+    {
+      "key": "k91",
+      "en": "Leading automation for an EV charging platform",
+      "vi": "Dẫn dắt automation cho nền tảng sạc xe điện"
+    },
+    {
+      "key": "k92",
+      "en": "A charge point management system, a platform for property owners and a driver app, running OCPP chargers across many sites.",
+      "vi": "Một hệ thống quản lý trạm sạc, nền tảng cho chủ bất động sản và ứng dụng cho tài xế, vận hành trụ sạc OCPP tại nhiều địa điểm."
+    },
+    {
+      "key": "k93",
+      "en": "I set the automation strategy, built the framework from scratch with team coding standards, and automated onboarding, charging sessions and payments.",
+      "vi": "Tôi đặt chiến lược automation, xây framework từ đầu cùng chuẩn code cho đội, và tự động hoá luồng đăng ký, phiên sạc và thanh toán."
+    },
+    {
+      "key": "k94",
+      "en": "Web, mobile and API suites give feedback in CI on every build, with coverage and quality reported to stakeholders.",
+      "vi": "Các bộ test web, mobile và API phản hồi trong CI ở mỗi build, kèm báo cáo độ bao phủ và chất lượng cho các bên liên quan."
+    },
+    {
+      "key": "k95",
+      "en": "03 — TOOLKIT",
+      "vi": "03 — CÔNG CỤ"
+    },
+    {
+      "key": "k96",
+      "en": "The coverage matrix.",
+      "vi": "Ma trận bao phủ."
+    },
+    {
+      "key": "k97",
+      "en": "LANGUAGES & BDD",
+      "vi": "NGÔN NGỮ & BDD"
+    },
+    {
+      "key": "k98",
+      "en": "MOBILE & IOT",
+      "vi": "MOBILE & IOT"
+    },
+    {
+      "key": "k99",
+      "en": "BLE / IoT device testing",
+      "vi": "Kiểm thử thiết bị BLE / IoT"
+    },
+    {
+      "key": "k100",
+      "en": "OCPP (EV chargers)",
+      "vi": "OCPP (trụ sạc xe điện)"
+    },
+    {
+      "key": "k101",
+      "en": "API & DATA",
+      "vi": "API & DỮ LIỆU"
+    },
+    {
+      "key": "k102",
+      "en": "PERFORMANCE",
+      "vi": "HIỆU NĂNG"
+    },
+    {
+      "key": "k103",
+      "en": "QUALITY OPS",
+      "vi": "VẬN HÀNH CHẤT LƯỢNG"
+    },
+    {
+      "key": "k104",
+      "en": "AI IN TESTING",
+      "vi": "AI TRONG KIỂM THỬ"
+    },
+    {
+      "key": "k105",
+      "en": "04 — HISTORY",
+      "vi": "04 — KINH NGHIỆM"
+    },
+    {
+      "key": "k106",
+      "en": "Build log.",
+      "vi": "Nhật ký build."
+    },
+    {
+      "key": "k107",
+      "en": "Every build green, from payments and banking to medtech, travel and automotive.",
+      "vi": "Mọi build đều xanh, từ thanh toán, ngân hàng đến y tế, du lịch và ô tô."
+    },
+    {
+      "key": "k108",
+      "en": "EDUCATION — Bachelor of Management Information Systems",
+      "vi": "HỌC VẤN — Cử nhân Hệ thống Thông tin Quản lý"
+    },
+    {
+      "key": "k109",
+      "en": "Apr 2026 – now",
+      "vi": "04/2026 – nay"
+    },
+    {
+      "key": "k110",
+      "en": "QA Lead · Travel tech",
+      "vi": "QA Lead · Công nghệ du lịch"
+    },
+    {
+      "key": "k111",
+      "en": "Oct 2026 – now",
+      "vi": "10/2026 – nay"
+    },
+    {
+      "key": "k112",
+      "en": "Test Lead · Freelance",
+      "vi": "Test Lead · Freelance"
+    },
+    {
+      "key": "k113",
+      "en": "Apr – Oct 2026",
+      "vi": "04 – 10/2026"
+    },
+    {
+      "key": "k114",
+      "en": "Sr QA Automation · Freelance",
+      "vi": "Sr QA Automation · Freelance"
+    },
+    {
+      "key": "k115",
+      "en": "Sep 2025 – May 2026",
+      "vi": "09/2025 – 05/2026"
+    },
+    {
+      "key": "k116",
+      "en": "QA Engineer · Freelance",
+      "vi": "QA Engineer · Freelance"
+    },
+    {
+      "key": "k117",
+      "en": "Jan 2025 – Mar 2026",
+      "vi": "01/2025 – 03/2026"
+    },
+    {
+      "key": "k118",
+      "en": "Senior QA Engineer · Fintech",
+      "vi": "Senior QA Engineer · Fintech"
+    },
+    {
+      "key": "k119",
+      "en": "Dec 2024 – Nov 2025",
+      "vi": "12/2024 – 11/2025"
+    },
+    {
+      "key": "k120",
+      "en": "Automation Lead · Freelance",
+      "vi": "Automation Lead · Freelance"
+    },
+    {
+      "key": "k121",
+      "en": "May 2023 – Jan 2025",
+      "vi": "05/2023 – 01/2025"
+    },
+    {
+      "key": "k122",
+      "en": "Quality Engineering Analyst · Banking",
+      "vi": "Quality Engineering Analyst · Ngân hàng"
+    },
+    {
+      "key": "k123",
+      "en": "Dec 2021 – May 2023",
+      "vi": "12/2021 – 05/2023"
+    },
+    {
+      "key": "k124",
+      "en": "Senior Test Engineer · Insurance",
+      "vi": "Senior Test Engineer · Bảo hiểm"
+    },
+    {
+      "key": "k125",
+      "en": "Feb 2020 – Nov 2021",
+      "vi": "02/2020 – 11/2021"
+    },
+    {
+      "key": "k126",
+      "en": "Automation Test Engineer · Payments",
+      "vi": "Automation Test Engineer · Thanh toán"
+    },
+    {
+      "key": "k127",
+      "en": "05 — CONTACT",
+      "vi": "05 — LIÊN HỆ"
+    },
+    {
+      "key": "k128",
+      "en": "Let’s ship something that holds up.",
+      "vi": "Cùng ra mắt những sản phẩm thật sự vững vàng."
+    },
+    {
+      "key": "k129",
+      "en": "[YOUR EMAIL]",
+      "vi": "[EMAIL CỦA BẠN]"
+    },
+    {
+      "key": "k130",
+      "en": "Download CV ↓",
+      "vi": "Tải CV ↓"
+    },
+    {
+      "key": "k131",
+      "en": "English and Vietnamese · UTC+7 · Remote-friendly",
+      "vi": "Tiếng Anh và tiếng Việt · UTC+7 · Sẵn sàng làm từ xa"
+    },
+    {
+      "key": "k132",
+      "en": "Built, then tested. Obviously.",
+      "vi": "Xây xong, rồi test. Dĩ nhiên rồi."
+    }
+  ],
+  "data": {
+    "en": {
+      "lines": [
+        {
+          "label": "builds QA functions from zero",
+          "tag": "leadership",
+          "shown": true
+        },
+        {
+          "label": "designs test strategy and process",
+          "tag": "strategy",
+          "shown": true
+        },
+        {
+          "label": "architects automation frameworks",
+          "tag": "ui · e2e",
+          "shown": true
+        },
+        {
+          "label": "validates APIs and integrations",
+          "tag": "api",
+          "shown": true
+        },
+        {
+          "label": "tests mobile apps and BLE devices",
+          "tag": "mobile · iot",
+          "shown": true
+        },
+        {
+          "label": "gates releases on performance",
+          "tag": "k6",
+          "shown": true
+        },
+        {
+          "label": "runs AI test agents",
+          "tag": "claude code",
+          "shown": true
+        }
+      ],
+      "roles": [
+        {
+          "id": "lead",
+          "label": "QA Lead",
+          "pitch": "I build QA functions, not just test suites.",
+          "skills": [
+            "Test strategy",
+            "SOPs & standards",
+            "Hiring & mentoring",
+            "Quality metrics",
+            "Risk reporting"
+          ],
+          "points": [
+            "Rebuilt QA at Bakuun with a four-phase roadmap",
+            "Hired, onboarded and coached a new QA team",
+            "Sole QA owning a regulated medtech product end to end"
+          ],
+          "cases": [
+            "TC-001 Bakuun",
+            "TC-002 Aevice Health",
+            "TC-005 Watt"
+          ]
+        },
+        {
+          "id": "qae",
+          "label": "QA Engineer",
+          "pitch": "Thorough testing, from the first requirement to the release.",
+          "skills": [
+            "Manual & exploratory",
+            "Regression",
+            "API & integration",
+            "Mobile",
+            "SIT / UAT",
+            "Automation"
+          ],
+          "points": [
+            "Shift-left reviews of requirements and designs at Netwealth",
+            "Led system integration testing before major releases at KMS",
+            "Tested end-to-end rental flows and AI features at Boom"
+          ],
+          "cases": [
+            "TC-002 Aevice Health",
+            "TC-004 Netwealth"
+          ]
+        },
+        {
+          "id": "arch",
+          "label": "Automation Architect",
+          "pitch": "Frameworks that stay fast, and boring to maintain.",
+          "skills": [
+            "Playwright",
+            "Cypress",
+            "TypeScript",
+            "Docker",
+            "GitHub Actions"
+          ],
+          "points": [
+            "Built frameworks from scratch at Bakuun, Netwealth and Watt",
+            "Page objects, fixtures and isolated test data by default",
+            "Suites run in CI on every build or release"
+          ],
+          "cases": [
+            "TC-001 Bakuun",
+            "TC-004 Netwealth",
+            "TC-005 Watt"
+          ]
+        },
+        {
+          "id": "sdet",
+          "label": "SDET",
+          "pitch": "Hands on the keyboard, in the codebase every day.",
+          "skills": [
+            "TS / JS",
+            "C#",
+            "Java",
+            "Python",
+            "RestAssured",
+            "K6"
+          ],
+          "points": [
+            "Keycloak SSO, GraphQL interception and iframes at Woven by Toyota",
+            "API suites with RestAssured, RestSharp and GraphQL",
+            "Flaky-test triage through stable locators and retry analysis"
+          ],
+          "cases": [
+            "TC-003 Woven by Toyota",
+            "TC-004 Netwealth"
+          ]
+        },
+        {
+          "id": "ai",
+          "label": "AI-assisted QA",
+          "pitch": "AI in testing, used with judgement.",
+          "skills": [
+            "Claude Code",
+            "GitHub Copilot",
+            "AI test agents",
+            "Testing AI features"
+          ],
+          "points": [
+            "Built an AI test agent workflow with Claude Code at Bakuun",
+            "Shared Copilot prompt patterns with the Netwealth team",
+            "Validated AI guest replies and task creation at Boom"
+          ],
+          "cases": [
+            "TC-001 Bakuun",
+            "TC-004 Netwealth"
+          ]
+        }
+      ],
+      "matchLabel": "MATCH",
+      "passingLabel": "7 passing"
+    },
+    "vi": {
+      "lines": [
+        {
+          "label": "xây dựng mảng QA từ con số không",
+          "tag": "leadership",
+          "shown": true
+        },
+        {
+          "label": "thiết kế chiến lược và quy trình test",
+          "tag": "strategy",
+          "shown": true
+        },
+        {
+          "label": "kiến trúc automation framework",
+          "tag": "ui · e2e",
+          "shown": true
+        },
+        {
+          "label": "kiểm thử API và tích hợp",
+          "tag": "api",
+          "shown": true
+        },
+        {
+          "label": "test ứng dụng mobile và thiết bị BLE",
+          "tag": "mobile · iot",
+          "shown": true
+        },
+        {
+          "label": "chặn phát hành bằng test hiệu năng",
+          "tag": "k6",
+          "shown": true
+        },
+        {
+          "label": "vận hành AI test agent",
+          "tag": "claude code",
+          "shown": true
+        }
+      ],
+      "roles": [
+        {
+          "id": "lead",
+          "label": "QA Lead",
+          "pitch": "Tôi xây dựng cả mảng QA, không chỉ bộ test.",
+          "skills": [
+            "Chiến lược test",
+            "SOP & tiêu chuẩn",
+            "Tuyển dụng & kèm cặp",
+            "Chỉ số chất lượng",
+            "Báo cáo rủi ro"
+          ],
+          "points": [
+            "Xây lại QA tại Bakuun theo lộ trình bốn giai đoạn",
+            "Tuyển, onboard và kèm cặp đội QA mới",
+            "QA duy nhất làm chủ một sản phẩm y tế có quản lý"
+          ],
+          "cases": [
+            "TC-001 Bakuun",
+            "TC-002 Aevice Health",
+            "TC-005 Watt"
+          ]
+        },
+        {
+          "id": "qae",
+          "label": "QA Engineer",
+          "pitch": "Kiểm thử kỹ lưỡng, từ yêu cầu đầu tiên đến lúc phát hành.",
+          "skills": [
+            "Thủ công & khám phá",
+            "Regression",
+            "API & tích hợp",
+            "Mobile",
+            "SIT / UAT",
+            "Automation"
+          ],
+          "points": [
+            "Review yêu cầu và thiết kế từ sớm tại Netwealth",
+            "Dẫn dắt kiểm thử tích hợp hệ thống trước các đợt phát hành lớn tại KMS",
+            "Test end-to-end luồng cho thuê và tính năng AI tại Boom"
+          ],
+          "cases": [
+            "TC-002 Aevice Health",
+            "TC-004 Netwealth"
+          ]
+        },
+        {
+          "id": "arch",
+          "label": "Automation Architect",
+          "pitch": "Framework chạy nhanh, và bảo trì nhẹ nhàng.",
+          "skills": [
+            "Playwright",
+            "Cypress",
+            "TypeScript",
+            "Docker",
+            "GitHub Actions"
+          ],
+          "points": [
+            "Xây framework từ đầu tại Bakuun, Netwealth và Watt",
+            "Mặc định dùng page object, fixture và dữ liệu test tách biệt",
+            "Các bộ test chạy trong CI ở mỗi build hoặc phát hành"
+          ],
+          "cases": [
+            "TC-001 Bakuun",
+            "TC-004 Netwealth",
+            "TC-005 Watt"
+          ]
+        },
+        {
+          "id": "sdet",
+          "label": "SDET",
+          "pitch": "Trực tiếp viết code, trong codebase mỗi ngày.",
+          "skills": [
+            "TS / JS",
+            "C#",
+            "Java",
+            "Python",
+            "RestAssured",
+            "K6"
+          ],
+          "points": [
+            "Keycloak SSO, chặn bắt GraphQL và iframe tại Woven by Toyota",
+            "Bộ test API với RestAssured, RestSharp và GraphQL",
+            "Xử lý test chập chờn bằng locator bền vững và phân tích retry"
+          ],
+          "cases": [
+            "TC-003 Woven by Toyota",
+            "TC-004 Netwealth"
+          ]
+        },
+        {
+          "id": "ai",
+          "label": "AI-assisted QA",
+          "pitch": "AI trong kiểm thử, dùng có chọn lọc.",
+          "skills": [
+            "Claude Code",
+            "GitHub Copilot",
+            "AI test agent",
+            "Test tính năng AI"
+          ],
+          "points": [
+            "Xây quy trình AI test agent với Claude Code tại Bakuun",
+            "Chia sẻ mẫu prompt Copilot với đội Netwealth",
+            "Kiểm chứng phản hồi khách và tạo task bằng AI tại Boom"
+          ],
+          "cases": [
+            "TC-001 Bakuun",
+            "TC-004 Netwealth"
+          ]
+        }
+      ],
+      "matchLabel": "PHÙ HỢP",
+      "passingLabel": "7 đạt"
+    }
+  }
+}

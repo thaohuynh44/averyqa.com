@@ -1,0 +1,270 @@
+{
+  "page": "Framework",
+  "note": "strings[].key matches {{ t.<key> }} in design/Framework.dc.html. data holds the content the page builds in code (roles, spec lines, suites...).",
+  "strings": [
+    {
+      "key": "k0",
+      "en": "Home",
+      "vi": "Trang chủ"
+    },
+    {
+      "key": "k1",
+      "en": "Get in touch",
+      "vi": "Liên hệ"
+    },
+    {
+      "key": "k2",
+      "en": "← Back to test cases",
+      "vi": "← Quay lại các test case"
+    },
+    {
+      "key": "k3",
+      "en": "FRAMEWORK DEEP-DIVE · TC-001 · BAKUUN",
+      "vi": "PHÂN TÍCH FRAMEWORK · TC-001 · BAKUUN"
+    },
+    {
+      "key": "k4",
+      "en": "Anatomy of a test framework that runs on every release.",
+      "vi": "Giải phẫu một test framework chạy ở mỗi lần phát hành."
+    },
+    {
+      "key": "k5",
+      "en": "How I designed the end-to-end framework for a multi-product travel platform: which layer owns what, how tests get written faster with an AI agent, and how production errors feed back into the suite.",
+      "vi": "Cách tôi thiết kế framework end-to-end cho một nền tảng du lịch nhiều sản phẩm: lớp nào đảm nhận việc gì, test được viết nhanh hơn với AI agent ra sao, và lỗi production quay ngược lại bộ test như thế nào."
+    },
+    {
+      "key": "k6",
+      "en": "STACK",
+      "vi": "CÔNG NGHỆ"
+    },
+    {
+      "key": "k7",
+      "en": "PATTERN",
+      "vi": "MẪU THIẾT KẾ"
+    },
+    {
+      "key": "k8",
+      "en": "RUNS",
+      "vi": "CHẠY"
+    },
+    {
+      "key": "k9",
+      "en": "CI, every release",
+      "vi": "CI, mỗi lần phát hành"
+    },
+    {
+      "key": "k10",
+      "en": "ASSIST",
+      "vi": "HỖ TRỢ"
+    },
+    {
+      "key": "k11",
+      "en": "01 — ARCHITECTURE",
+      "vi": "01 — KIẾN TRÚC"
+    },
+    {
+      "key": "k12",
+      "en": "Each layer has one job.",
+      "vi": "Mỗi lớp chỉ làm một việc."
+    },
+    {
+      "key": "k13",
+      "en": "Test intent",
+      "vi": "Ý định của test"
+    },
+    {
+      "key": "k14",
+      "en": "Short, readable, business language.",
+      "vi": "Ngắn, dễ đọc, theo ngôn ngữ nghiệp vụ."
+    },
+    {
+      "key": "k15",
+      "en": "Setup & auth",
+      "vi": "Thiết lập & xác thực"
+    },
+    {
+      "key": "k16",
+      "en": "Fresh, isolated state per test.",
+      "vi": "Trạng thái mới, tách biệt cho từng test."
+    },
+    {
+      "key": "k17",
+      "en": "Own every locator and endpoint.",
+      "vi": "Quản lý mọi locator và endpoint."
+    },
+    {
+      "key": "k18",
+      "en": "Parallel projects per product.",
+      "vi": "Chạy song song theo từng sản phẩm."
+    },
+    {
+      "key": "k19",
+      "en": "Release gate",
+      "vi": "Cổng phát hành"
+    },
+    {
+      "key": "k20",
+      "en": "Regression runs before each release.",
+      "vi": "Regression chạy trước mỗi lần phát hành."
+    },
+    {
+      "key": "k21",
+      "en": "FEEDBACK LOOP · BEFORE THE CODE",
+      "vi": "VÒNG PHẢN HỒI · TRƯỚC KHI CODE"
+    },
+    {
+      "key": "k22",
+      "en": "Requirement",
+      "vi": "Yêu cầu"
+    },
+    {
+      "key": "k23",
+      "en": "Draft cases + script",
+      "vi": "Nháp case + script"
+    },
+    {
+      "key": "k24",
+      "en": "QA review → Specs",
+      "vi": "QA review → Specs"
+    },
+    {
+      "key": "k25",
+      "en": "FEEDBACK LOOP · AFTER THE RELEASE",
+      "vi": "VÒNG PHẢN HỒI · SAU PHÁT HÀNH"
+    },
+    {
+      "key": "k26",
+      "en": "Error in production",
+      "vi": "Lỗi trên production"
+    },
+    {
+      "key": "k27",
+      "en": "Sentry alert",
+      "vi": "Cảnh báo Sentry"
+    },
+    {
+      "key": "k28",
+      "en": "Root cause",
+      "vi": "Nguyên nhân gốc"
+    },
+    {
+      "key": "k29",
+      "en": "New regression test",
+      "vi": "Test regression mới"
+    },
+    {
+      "key": "k30",
+      "en": "02 — STRUCTURE",
+      "vi": "02 — CẤU TRÚC"
+    },
+    {
+      "key": "k31",
+      "en": "A repo anyone can find their way around.",
+      "vi": "Một repo mà ai cũng dễ dàng tìm đường."
+    },
+    {
+      "key": "k32",
+      "en": "Page objects own locators; tests own intent",
+      "vi": "Page object giữ locator; test giữ ý định"
+    },
+    {
+      "key": "k33",
+      "en": "A UI change is fixed in one place, never in fifty specs.",
+      "vi": "Thay đổi giao diện chỉ sửa ở một chỗ, không phải năm mươi file spec."
+    },
+    {
+      "key": "k34",
+      "en": "Fixtures for setup, never shared state",
+      "vi": "Fixture để thiết lập, không dùng trạng thái chung"
+    },
+    {
+      "key": "k35",
+      "en": "Tests run in parallel and in any order without stepping on each other.",
+      "vi": "Test chạy song song, theo bất kỳ thứ tự nào mà không ảnh hưởng nhau."
+    },
+    {
+      "key": "k36",
+      "en": "Set up through the API, assert through the UI",
+      "vi": "Thiết lập qua API, kiểm tra qua giao diện"
+    },
+    {
+      "key": "k37",
+      "en": "UI tests stay short and fast, and only test what the user sees.",
+      "vi": "Test giao diện ngắn gọn, nhanh và chỉ kiểm tra những gì người dùng thấy."
+    },
+    {
+      "key": "k38",
+      "en": "AI drafts, humans approve",
+      "vi": "AI soạn nháp, con người duyệt"
+    },
+    {
+      "key": "k39",
+      "en": "The agent speeds up writing; every generated test is reviewed like code.",
+      "vi": "Agent giúp viết nhanh hơn; mọi test được sinh ra đều được review như code."
+    },
+    {
+      "key": "k40",
+      "en": "03 — WHAT A TEST LOOKS LIKE",
+      "vi": "03 — MỘT TEST TRÔNG NHƯ THẾ NÀO"
+    },
+    {
+      "key": "k41",
+      "en": "Five lines a product manager can read.",
+      "vi": "Năm dòng mà product manager cũng đọc được."
+    },
+    {
+      "key": "k42",
+      "en": "Fixtures hand the test everything it needs, so the spec reads like the user story it protects.",
+      "vi": "Fixture cung cấp mọi thứ test cần, nên spec đọc như chính user story mà nó bảo vệ."
+    },
+    {
+      "key": "k43",
+      "en": "04 — RESULTS",
+      "vi": "04 — KẾT QUẢ"
+    },
+    {
+      "key": "k44",
+      "en": "REGRESSION RUN",
+      "vi": "THỜI GIAN REGRESSION"
+    },
+    {
+      "key": "k45",
+      "en": "[BEFORE] → [AFTER]",
+      "vi": "[TRƯỚC] → [SAU]"
+    },
+    {
+      "key": "k46",
+      "en": "PRODUCTS COVERED",
+      "vi": "SẢN PHẨM ĐƯỢC BAO PHỦ"
+    },
+    {
+      "key": "k47",
+      "en": "Whole suite",
+      "vi": "Toàn bộ"
+    },
+    {
+      "key": "k48",
+      "en": "ESCAPED REGRESSIONS",
+      "vi": "LỖI REGRESSION LỌT RA"
+    },
+    {
+      "key": "k49",
+      "en": "← All test cases",
+      "vi": "← Tất cả test case"
+    },
+    {
+      "key": "k50",
+      "en": "See this site test itself →",
+      "vi": "Xem trang này tự test →"
+    },
+    {
+      "key": "k51",
+      "en": "Built, then tested. Obviously.",
+      "vi": "Xây xong, rồi test. Dĩ nhiên rồi."
+    }
+  ],
+  "data": {
+    "en": {},
+    "vi": {}
+  }
+}

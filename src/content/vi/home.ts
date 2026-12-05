@@ -526,7 +526,6 @@ export const home: HomeContent = {
     "eyebrow": "05 — LIÊN HỆ",
     "heading": "Cùng ra mắt những sản phẩm thật sự vững vàng.",
     "command": "$ hire avery --remote --role=\"QA Lead\"",
-    "email": "[EMAIL CỦA BẠN]",
     "linkedin": "LinkedIn ↗",
     "github": "GitHub ↗",
     "cv": "Tải CV ↓",

@@ -4,6 +4,7 @@ import { FrameworkPage } from './pages/FrameworkPage';
 import { QualityPage } from './pages/QualityPage';
 import { languages } from './support/content';
 import { PAGES, headlineOf, titleOf } from './support/pages';
+import { site } from '../src/content/site';
 
 test.describe('Root redirect', () => {
   test.describe('English browser', () => {
@@ -77,6 +78,16 @@ for (const lang of languages) {
       }
       // Icon tiles are decoration and stay hidden from assistive technology.
       await expect(home.rangeSection.getByRole('img')).toHaveCount(0);
+    });
+
+    test('contact section links to the email address and LinkedIn profile', async ({ page }) => {
+      const home = new HomePage(page, lang);
+      await home.goto();
+      const contact = home.section('contact');
+      await expect(contact.getByRole('link', { name: site.links.email, exact: true }))
+        .toHaveAttribute('href', `mailto:${site.links.email}`);
+      await expect(contact.getByRole('link', { name: home.home.contact.linkedin }))
+        .toHaveAttribute('href', site.links.linkedin);
     });
 
     test('menu links scroll to their sections', async ({ page }) => {

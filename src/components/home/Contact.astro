@@ -10,7 +10,7 @@ const { t } = Astro.props;
     <h2>{t.heading}</h2>
     <div class="cmd">{t.command}</div>
     <div class="links">
-      <a class="link strong" href={`mailto:${site.links.email}`}>{t.email}</a>
+      <a class="link strong" href={`mailto:${site.links.email}`}>{site.links.email}</a>
       <a class="link" href={site.links.linkedin} rel="me noopener">{t.linkedin}</a>
       <a class="link" href={site.links.github} rel="me noopener">{t.github}</a>
       <a class="link cv" href={site.links.cv}>{t.cv}</a>

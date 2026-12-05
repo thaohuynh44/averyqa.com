@@ -140,7 +140,6 @@ export interface HomeContent {
     eyebrow: string;
     heading: string;
     command: string;
-    email: string;
     linkedin: string;
     github: string;
     cv: string;

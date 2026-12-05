@@ -1,0 +1,60 @@
+/* Design tokens — Avery portfolio
+   Fonts (Google Fonts): Space Grotesk 400–700 (headings), Inter 400–600 (body), JetBrains Mono 400–600 (labels, code) */
+
+:root {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --accent: #4ADE80;          /* brand green; text ON accent is always #121212 */
+  --on-accent: #121212;
+  --retry: #F2C230;           /* "passed on retry" in the dashboard */
+
+  --container: 1240px;
+  --gutter: 40px;             /* 20px on phones */
+  --section-y: 112px;         /* 72px on phones */
+}
+
+/* Light (default) */
+:root,
+[data-theme="light"] {
+  --bg: #F3F1EC;
+  --ink: #121212;
+  --muted: #55524C;   /* small labels — passes 4.5:1 on --bg */
+  --body: #3F3C37;
+  --line: #D9D5CC;
+  --card: #FBFAF7;
+  --inv: #121212;     /* background of the always-dark sections */
+  --pass: #0A7A3D;
+  --band: #3F3C37;
+}
+
+[data-theme="dark"] {
+  --bg: #0F0F0E;
+  --ink: #EDEBE6;
+  --muted: #A3A09A;
+  --body: #C9C6BF;
+  --line: #2E2D2A;
+  --card: #171716;
+  --inv: #1C1C1A;
+  --pass: #4ADE80;
+  --band: #55524C;
+}
+
+/* Always-dark sections (Work, terminal, Lighthouse, footer) use fixed colours in both themes */
+.inverse {
+  --inv-text: #EDEBE6;
+  --inv-muted: #A3A09A;
+  --inv-body: #D6D3CC;
+  --inv-line: #3A3A3A;
+  --inv-chip: #4A4A4A;
+  --code-bg: #141414;
+  --code-keyword: #C4B5FD;
+  --code-string: #FCD34D;
+}
+
+/* Anything sitting on the green accent keeps dark text in both themes */
+.on-accent {
+  --ink: #121212; --muted: #121212; --body: #121212; --line: #121212; --inv: #121212;
+  color: #121212;
+}

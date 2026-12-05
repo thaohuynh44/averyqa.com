@@ -1,0 +1,19 @@
+---
+// Runs before first paint: stored choice wins, otherwise follow the OS setting.
+---
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const readStored = () => {
+      try { return localStorage.getItem('theme'); } catch { return null; }
+    };
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const stored = readStored();
+    root.dataset.theme = stored === 'dark' || stored === 'light' ? stored : mq.matches ? 'dark' : 'light';
+    // Without a stored choice, keep following the OS while the page is open.
+    mq.addEventListener('change', (e) => {
+      const s = readStored();
+      if (s !== 'dark' && s !== 'light') root.dataset.theme = e.matches ? 'dark' : 'light';
+    });
+  })();
+</script>

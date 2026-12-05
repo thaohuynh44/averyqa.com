@@ -1,0 +1,65 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import LangSwitch from './LangSwitch.astro';
+import { localizedPath, type Lang, type PagePath } from '../i18n';
+import type { CommonContent } from '../content/types';
+import { site } from '../content/site';
+
+interface Props { lang: Lang; page: PagePath; t: CommonContent }
+const { lang, page, t } = Astro.props;
+const home = localizedPath(lang, '/');
+const onHome = page === '/';
+// On Home the section links are in-page anchors; elsewhere they go back to Home.
+const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
+---
+<header class:list={['site-header', { sticky: onHome }]}>
+  <div class="container bar">
+    <a class="logo" href={onHome ? '#top' : home}>
+      <span class="logo-mark" aria-hidden="true"></span>{site.logo}
+    </a>
+    <nav aria-label={t.nav.label} class="nav">
+      <a href={section('approach')}>{t.nav.approach}</a>
+      <a href={section('work')}>{t.nav.work}</a>
+      <a href={localizedPath(lang, '/framework/')} aria-current={page === '/framework/' ? 'page' : undefined}>{t.nav.framework}</a>
+      <a href={localizedPath(lang, '/quality/')} aria-current={page === '/quality/' ? 'page' : undefined} class="live">
+        <span class="dot" aria-hidden="true"></span>{t.nav.liveQa}
+      </a>
+      <a href={section('history')}>{t.nav.history}</a>
+      <a href={section('contact')} class="cv">{t.nav.downloadCv}</a>
+      <div class="controls">
+        <LangSwitch lang={lang} page={page} t={t.language} />
+        <ThemeToggle t={t.theme} />
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+  .sticky { position: sticky; top: 0; z-index: 5; }
+  .bar {
+    padding-block: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px; min-height: 44px;
+    text-decoration: none; font-family: var(--font-mono); font-weight: 600; font-size: 15px; color: var(--ink);
+  }
+  .logo-mark { width: 14px; height: 14px; background: var(--accent); display: inline-block; }
+  .nav {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 28px;
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  .nav > a { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+  .nav > a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .live { gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pass); display: inline-block; }
+  .cv { border: 1.5px solid var(--ink); padding: 10px 16px; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+
+  @media (max-width: 640px) {
+    .nav { gap: 4px 20px; }
+    /* A wrapped header is tall on phones; let it scroll away instead of covering content. */
+    .sticky { position: static; }
+  }
+</style>

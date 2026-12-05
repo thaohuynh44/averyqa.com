@@ -1,0 +1,21 @@
+---
+import type { CommonContent } from '../content/types';
+interface Props { t: CommonContent['footer'] }
+const { t } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container row">
+    <span>© {year} {t.copyright}</span>
+    <span>{t.tagline}</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--inv); color: #A3A09A; }
+  .row {
+    padding-block: 28px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    font-family: var(--font-mono); font-size: 12px;
+  }
+</style>

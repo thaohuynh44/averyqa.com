@@ -1,0 +1,38 @@
+---
+import { languages, localizedPath, type Lang, type PagePath } from '../i18n';
+import type { CommonContent } from '../content/types';
+interface Props { lang: Lang; page: PagePath; t: CommonContent['language'] }
+const { lang, page, t } = Astro.props;
+---
+<div role="group" aria-label={t.label} class="lang-switch">
+  {languages.map((l) => (
+    <a
+      href={localizedPath(l, page)}
+      hreflang={l}
+      lang={l}
+      aria-current={l === lang ? 'true' : undefined}
+      data-lang-link={l}
+    >{t[l]}</a>
+  ))}
+</div>
+
+<style>
+  .lang-switch { display: flex; border: 1.5px solid var(--ink); }
+  a {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+    min-width: 44px; min-height: 41px; padding: 0 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none; color: var(--ink); background: transparent;
+  }
+  a[aria-current='true'] { background: var(--ink); color: var(--bg); }
+  a:not([aria-current='true']):hover { color: var(--muted); }
+</style>
+
+<script>
+  // Remember the choice so "/" sends returning visitors to the same language.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]')) {
+    link.addEventListener('click', () => {
+      try { localStorage.setItem('lang', link.dataset.langLink ?? 'en'); } catch { /* ignore */ }
+    });
+  }
+</script>

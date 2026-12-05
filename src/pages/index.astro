@@ -1,16 +1,32 @@
 ---
-import '../styles/global.css';
+// "/" sends visitors to /en/ or /vi/: stored choice first, then browser language.
+import { site } from '../content/site';
 ---
-
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Avery Thao Huynh — QA Lead</title>
+    <title>{site.name} — QA Lead</title>
+    <meta name="robots" content="noindex" />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', site.url).href} />
+    <link rel="alternate" hreflang="vi" href={new URL('/vi/', site.url).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        let lang = null;
+        try { lang = localStorage.getItem('lang'); } catch { /* storage blocked */ }
+        if (lang !== 'en' && lang !== 'vi') {
+          const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
+          const first = prefs.map((p) => p.toLowerCase()).find((p) => p.startsWith('vi') || p.startsWith('en'));
+          lang = first?.startsWith('vi') ? 'vi' : 'en';
+        }
+        location.replace(`/${lang}/${location.hash}`);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
   </head>
   <body>
-    <h1 style="font-family: var(--font-display)">Fonts check · Tiếng Việt có dấu</h1>
-    <p>Body text in Inter.</p>
-    <code style="font-family: var(--font-mono)">mono · kiểm thử</code>
+    <p><a href="/en/" hreflang="en">English</a> · <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></p>
   </body>
 </html>

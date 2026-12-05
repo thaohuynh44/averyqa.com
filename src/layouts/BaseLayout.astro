@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import ThemeScript from '../components/ThemeScript.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getContent, languages, localizedPath, type Lang, type PagePath } from '../i18n';
+import { site } from '../content/site';
+
+interface Props {
+  lang: Lang;
+  page: PagePath;
+  title: string;
+  description: string;
+}
+const { lang, page, title, description } = Astro.props;
+const { common } = getContent(lang);
+const canonical = new URL(localizedPath(lang, page), site.url).href;
+---
+<!doctype html>
+<html lang={lang} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ThemeScript />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {languages.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(localizedPath(l, page), site.url).href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site.url).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'vi' ? 'vi_VN' : 'en_US'} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{common.skipToContent}</a>
+    <Header lang={lang} page={page} t={common} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer t={common.footer} />
+  </body>
+</html>

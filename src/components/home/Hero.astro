@@ -47,13 +47,14 @@ const illustration = inlineSvg(workstation, hero.illustrationLabel, 'workstation
   .visual { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; align-items: center; }
   .art { width: 100%; max-width: 460px; }
   .art :global(svg) { width: 100%; height: auto; display: block; }
-  .visual :global(.terminal) { width: 100%; margin-top: -96px; position: relative; }
+  /* The overlap stops just below the bug under the glass at the front of the
+     drawing (the lowest ~9% of its width), so it stays visible at every size.
+     Percentages here are of the column width, which is the art width up to 460px. */
+  .visual :global(.terminal) { width: 100%; margin-top: max(-40px, -8.5%); position: relative; }
 
   @media (max-width: 640px) {
     .hero { padding-block: 48px 56px; gap: 40px; }
     h1 { font-size: clamp(38px, 10vw, 44px); }
     .intro { font-size: 17px; }
-    /* The illustration scales down on phones; keep the overlap in proportion. */
-    .visual :global(.terminal) { margin-top: -64px; }
   }
 </style>

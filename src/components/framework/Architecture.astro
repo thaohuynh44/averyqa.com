@@ -1,5 +1,7 @@
 ---
 import type { FrameworkContent } from '../../content/types';
+import IconTile from '../IconTile.astro';
+import { layerIcons } from '../../lib/icons';
 interface Props { t: FrameworkContent['architecture'] }
 const { t } = Astro.props;
 ---
@@ -19,6 +21,7 @@ const { t } = Astro.props;
             </span>
           )}
           <div class:list={['layer', { highlight: layer.highlight }]}>
+            {layerIcons[i] && <span class="layer-icon"><IconTile d={layerIcons[i]} size={40} /></span>}
             <p class="tag">{layer.tag}</p>
             <h3>{layer.name}</h3>
             <p class="text">{layer.text}</p>
@@ -63,6 +66,7 @@ const { t } = Astro.props;
     flex: 1; border: 1px solid var(--inv-chip); padding: 22px;
     display: flex; flex-direction: column; gap: 6px;
   }
+  .layer-icon { display: flex; margin-bottom: 8px; }
   .layer.highlight { border: 1.5px solid var(--accent); }
   .tag { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
   h3 { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.3; }

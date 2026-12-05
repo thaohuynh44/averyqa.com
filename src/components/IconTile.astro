@@ -1,0 +1,22 @@
+---
+// Green square with a line icon. Decorative: the text next to it carries the meaning.
+interface Props {
+  /** SVG path data on a 24x24 grid. */
+  d: string;
+  /** Tile size in px (48 in the Range section, 40 on the Framework page). */
+  size: 40 | 48;
+}
+const { d, size } = Astro.props;
+const icon = size === 48 ? 24 : 20;
+---
+<span class="tile" style={`--tile: ${size}px`} aria-hidden="true">
+  <svg width={icon} height={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={d}></path></svg>
+</span>
+
+<style>
+  .tile {
+    width: var(--tile); height: var(--tile); flex: 0 0 var(--tile);
+    background: var(--accent); color: var(--on-accent);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+</style>

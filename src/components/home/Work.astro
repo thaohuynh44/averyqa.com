@@ -30,8 +30,11 @@ const { t, lang } = Astro.props;
           <div><dt>{t.given}</dt><dd>{c.given}</dd></div>
           <div><dt>{t.when}</dt><dd>{c.when}</dd></div>
           <div>
-            <dt>{t.then}</dt><dd>{c.then}</dd>
-            {c.deepDive && <a class="deep" href={localizedPath(lang, '/framework/')}>{t.deepDive}</a>}
+            <dt>{t.then}</dt>
+            <dd>
+              {c.then}
+              {c.deepDive && <a class="deep" href={localizedPath(lang, '/framework/')}>{t.deepDive}</a>}
+            </dd>
           </div>
         </dl>
       </article>
@@ -68,7 +71,7 @@ const { t, lang } = Astro.props;
   }
   .gwt > div { display: flex; flex-direction: column; gap: 8px; }
   dt { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
-  dd { margin: 0; font-size: 15px; color: var(--inv-body); }
+  dd { margin: 0; font-size: 15px; color: var(--inv-body); display: flex; flex-direction: column; gap: 8px; }
   .deep {
     color: var(--accent); font-family: var(--font-mono); font-size: 13px;
     padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center;

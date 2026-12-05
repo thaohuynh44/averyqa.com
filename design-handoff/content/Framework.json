@@ -1,6 +1,6 @@
 {
   "page": "Framework",
-  "note": "strings[].key matches {{ t.<key> }} in design/Framework.dc.html. data holds the content the page builds in code (roles, spec lines, suites...).",
+  "note": "strings[].key matches {{ t.<key> }} in design/Framework.dc.html. data = content the page builds in code.",
   "strings": [
     {
       "key": "k0",

@@ -1,4 +1,4 @@
-# Avery portfolio — design handoff
+# Avery portfolio — design handoff (v2)
 
 Everything needed to build the real site from the design canvas.
 
@@ -12,8 +12,29 @@ Everything needed to build the real site from the design canvas.
 | `design/canvas.json` | Canvas index (page names and sizes) |
 | `tokens/tokens.css` | Colours (light + dark), fonts, spacing |
 | `content/*.json` | Every piece of text in **English and Vietnamese**, plus data built in code (roles, spec lines, suites) |
+| `illustrations/` | Isometric scenes as SVG: hero workstation + 5 case scenes, plus the Python that draws them (`source/`) |
 | `CLAUDE.md` | Drop into the repo root: project rules for Claude Code |
-| `FIRST_PROMPT.md` | The first message to paste into Claude Code |
+| `FIRST_PROMPT.md` | The first message to paste into Claude Code (new repo) |
+| `UPDATE_PROMPT.md` | The message to paste if the repo already exists (apply this version) |
+
+## Changes in this version (v2)
+
+1. **Hero illustration:** isometric QA workstation in the hero's right column; the spec terminal now overlaps the bottom of it (`margin-top: -96px`).
+2. **Case study illustrations:** each of the 5 test-case cards shows its own isometric scene at the top of the left column (max-width 240px). They replace the small icon tiles.
+3. **Environment icons:** the Startup / Scale-up / Enterprise columns each have a 48px green tile with a line icon (rocket, rising chart, building).
+4. **Framework page:** the 5 architecture boxes each have a 40px green tile with a line icon.
+5. Icons were tried elsewhere and **removed on purpose**. Don't add icons to the at-a-glance row, domain strip, fit check, roadmap, toolkit, contact or dashboard suites.
+
+## Illustrations
+
+| File | Where | Theme |
+|---|---|---|
+| `hero-workstation.theme.svg` | Home hero | Uses `var(--ink)`, `var(--bg)`, `var(--card)`, `var(--line)`, so it follows light/dark. **Inline it** (don't use `<img>`), or the CSS variables won't apply |
+| `hero-workstation.light/.dark.svg` | Same scene, fixed colours | For an `<img>`, social preview or CV |
+| `case-<name>.dark.svg` | Test case cards (always-dark section) | Fixed dark palette; `<img>` is fine |
+| `case-<name>.light.svg` | Spare light versions | — |
+
+Style rules for any new scene: 30° isometric, 1.6px outlines, flat faces, grid floor plate, green `#4ADE80` as the only accent, orange `#E8501C` only for bugs. To make a new one, extend `illustrations/source/vignettes.py` (`python3 vignettes.py <scene> <light|dark|theme> > out.svg`). Every SVG has `role="img"` and an `aria-label`; keep both.
 
 ### How to read the design files
 

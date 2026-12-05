@@ -1,6 +1,6 @@
 {
   "page": "Main",
-  "note": "strings[].key matches {{ t.<key> }} in design/Main.dc.html. data holds the content the page builds in code (roles, spec lines, suites...).",
+  "note": "strings[].key matches {{ t.<key> }} in design/Main.dc.html. data = content the page builds in code.",
   "strings": [
     {
       "key": "k0",
@@ -707,6 +707,8 @@
           "shown": true
         }
       ],
+      "matchLabel": "MATCH",
+      "passingLabel": "7 passing",
       "roles": [
         {
           "id": "lead",
@@ -816,9 +818,7 @@
             "TC-004 Netwealth"
           ]
         }
-      ],
-      "matchLabel": "MATCH",
-      "passingLabel": "7 passing"
+      ]
     },
     "vi": {
       "lines": [
@@ -858,6 +858,8 @@
           "shown": true
         }
       ],
+      "matchLabel": "PHÙ HỢP",
+      "passingLabel": "7 đạt",
       "roles": [
         {
           "id": "lead",
@@ -967,9 +969,7 @@
             "TC-004 Netwealth"
           ]
         }
-      ],
-      "matchLabel": "PHÙ HỢP",
-      "passingLabel": "7 đạt"
+      ]
     }
   }
 }

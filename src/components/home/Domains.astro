@@ -1,0 +1,24 @@
+---
+import type { HomeContent } from '../../content/types';
+interface Props { t: HomeContent['domains'] }
+const { t } = Astro.props;
+---
+<div class="strip">
+  <ul class="container items" aria-label={t.label}>
+    {t.items.map((item, i) => (
+      <>
+        {i > 0 && <li class="sep" aria-hidden="true">/</li>}
+        <li>{item}</li>
+      </>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .strip { border-block: 1px solid var(--ink); overflow: hidden; }
+  .items {
+    margin: 0 auto; list-style: none; padding-block: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.08em; color: var(--body);
+  }
+</style>

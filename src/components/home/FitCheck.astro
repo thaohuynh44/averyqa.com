@@ -1,0 +1,100 @@
+---
+import type { HomeContent } from '../../content/types';
+interface Props { t: HomeContent['fit'] }
+const { t } = Astro.props;
+const first = t.roles[0]?.id;
+---
+<section id="fit" class="container fit" data-fit>
+  <div class="top">
+    <div class="section-head">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="section-title">{t.heading}</h2>
+    </div>
+    <div role="group" aria-label={t.groupLabel} class="roles">
+      {t.roles.map((role) => (
+        <button
+          type="button"
+          class="role-btn"
+          aria-pressed={role.id === first ? 'true' : 'false'}
+          aria-controls={`fit-${role.id}`}
+          data-role={role.id}
+        >{role.label}</button>
+      ))}
+    </div>
+  </div>
+
+  {t.roles.map((role) => (
+    <div class="panel" id={`fit-${role.id}`} data-panel={role.id} hidden={role.id !== first}>
+      <div class="pitch-col">
+        <p class="match">✓ {t.match} · {role.label}</p>
+        <p class="pitch">{role.pitch}</p>
+        <ul role="list" class="skills">
+          {role.skills.map((s) => <li class="chip">{s}</li>)}
+        </ul>
+      </div>
+      <div class="evidence-col">
+        <p class="label">{t.evidence}</p>
+        <ul role="list" class="points">
+          {role.points.map((pt) => (
+            <li><span class="tick" aria-hidden="true">✓</span><span>{pt}</span></li>
+          ))}
+        </ul>
+        <div class="cases">
+          {role.cases.map((c) => <a href={`#${c.id}`}>{c.label} →</a>)}
+        </div>
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .fit { padding-top: var(--section-y); display: flex; flex-direction: column; gap: 36px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .role-btn {
+    font-family: var(--font-mono); font-size: 13px; padding: 0 18px; min-height: 44px; cursor: pointer;
+    border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  }
+  .role-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+  .role-btn[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+  .panel { border: 1.5px solid var(--ink); display: flex; flex-wrap: wrap; background: var(--card); }
+  .panel[hidden] { display: none; }
+  .pitch-col {
+    flex: 1 1 380px; min-width: 0; padding: 40px; border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .match { font-family: var(--font-mono); font-size: 12px; color: var(--pass); }
+  .pitch { font-family: var(--font-display); font-size: 32px; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; }
+  .skills { margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 12px; }
+  .evidence-col { flex: 1 1 340px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .points { margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .points li { display: flex; gap: 12px; align-items: baseline; font-size: 16px; }
+  .tick { color: var(--pass); font-family: var(--font-mono); }
+  .cases { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 10px; }
+  .cases a {
+    font-family: var(--font-mono); font-size: 13px; text-decoration: none;
+    border-bottom: 1.5px solid var(--ink); padding: 10px 0; min-height: 44px;
+    display: inline-flex; align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .pitch-col, .evidence-col { padding: 24px; }
+    .pitch-col { border-right: 0; border-bottom: 1px solid var(--line); }
+    .pitch { font-size: 26px; }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-fit]')) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-role]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const id = button.dataset.role;
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        for (const p of panels) p.hidden = p.dataset.panel !== id;
+      });
+    }
+  }
+</script>

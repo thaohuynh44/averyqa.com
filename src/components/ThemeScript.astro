@@ -1,5 +1,7 @@
 ---
-// Runs before first paint: stored choice wins, otherwise follow the OS setting.
+// Runs before first paint.
+// Theme: stored choice wins, otherwise follow the OS setting.
+// Motion: adds .motion when animation is allowed, so animated parts can start hidden without a flash.
 ---
 <script is:inline>
   (() => {
@@ -7,6 +9,7 @@
     const readStored = () => {
       try { return localStorage.getItem('theme'); } catch { return null; }
     };
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion');
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const stored = readStored();
     root.dataset.theme = stored === 'dark' || stored === 'light' ? stored : mq.matches ? 'dark' : 'light';

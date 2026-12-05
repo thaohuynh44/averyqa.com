@@ -1,0 +1,84 @@
+---
+import { localizedPath, type Lang } from '../../i18n';
+import type { HomeContent } from '../../content/types';
+interface Props { t: HomeContent['work']; lang: Lang }
+const { t, lang } = Astro.props;
+---
+<section id="work" class="work inverse">
+  <div class="container section inner">
+    <div class="top">
+      <div class="section-head">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h2 class="section-title">{t.heading}</h2>
+      </div>
+      <p class="eyebrow">{t.summary}</p>
+    </div>
+
+    {t.cases.map((c) => (
+      <article id={c.id} class="case" aria-labelledby={`${c.id}-title`}>
+        <div class="side">
+          <div class="meta">
+            <span>{c.meta}</span>
+            <span class="badge">{t.passed}</span>
+          </div>
+          <h3 id={`${c.id}-title`}>{c.title}</h3>
+          <ul role="list" class="tags">
+            {c.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </div>
+        <dl class="gwt">
+          <div><dt>{t.given}</dt><dd>{c.given}</dd></div>
+          <div><dt>{t.when}</dt><dd>{c.when}</dd></div>
+          <div>
+            <dt>{t.then}</dt><dd>{c.then}</dd>
+            {c.deepDive && <a class="deep" href={localizedPath(lang, '/framework/')}>{t.deepDive}</a>}
+          </div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .work { background: var(--inv); color: var(--inv-text); }
+  .work .eyebrow { color: var(--inv-muted); }
+  .inner { display: flex; flex-direction: column; gap: 40px; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
+  .section-title { max-width: 720px; }
+
+  .case { border: 1px solid var(--inv-line); display: flex; flex-wrap: wrap; scroll-margin-top: 96px; }
+  .side {
+    flex: 1 1 300px; min-width: 0; padding: 36px; border-right: 1px solid var(--inv-line);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--inv-muted);
+  }
+  .badge { color: #4ADE80; border: 1px solid #4ADE80; padding: 2px 10px; }
+  h3 { font-family: var(--font-display); font-size: 28px; line-height: 1.15; font-weight: 600; }
+  .tags {
+    margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--inv-body);
+  }
+  .tags li { border: 1px solid var(--inv-chip); padding: 4px 10px; }
+  .gwt {
+    flex: 2 1 520px; min-width: 0; margin: 0; padding: 36px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px;
+  }
+  .gwt > div { display: flex; flex-direction: column; gap: 8px; }
+  dt { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  dd { margin: 0; font-size: 15px; color: var(--inv-body); }
+  .deep {
+    color: var(--accent); font-family: var(--font-mono); font-size: 13px;
+    padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .deep:hover { color: var(--inv-text); }
+
+  @media (max-width: 640px) {
+    .side, .gwt { padding: 24px; }
+    .side { border-right: 0; border-bottom: 1px solid var(--inv-line); }
+    .meta { flex-wrap: wrap; }
+    h3 { font-size: 24px; }
+  }
+</style>

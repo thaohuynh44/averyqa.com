@@ -1,0 +1,45 @@
+---
+import SpecTerminal from './SpecTerminal.astro';
+import type { HomeContent } from '../../content/types';
+interface Props { hero: HomeContent['hero']; terminal: HomeContent['terminal'] }
+const { hero, terminal } = Astro.props;
+---
+<section id="top" class="container hero">
+  <div class="copy">
+    <p class="status"><span class="dot" aria-hidden="true"></span>{hero.status}</p>
+    <h1>{hero.headline}</h1>
+    <p class="intro">{hero.intro}</p>
+    <div class="ctas">
+      <a href="#work" class="btn btn-accent">{hero.ctaWork}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+      </a>
+      <a href="#contact" class="btn btn-outline">{hero.ctaContact}</a>
+    </div>
+  </div>
+  <SpecTerminal t={terminal} />
+</section>
+
+<style>
+  .hero {
+    padding-block: 88px 72px;
+    display: flex; flex-wrap: wrap; gap: 56px; align-items: center;
+  }
+  .copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+  .status {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--pass); letter-spacing: 0.04em;
+  }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--pass); display: inline-block; }
+  h1 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(44px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -0.035em;
+  }
+  .intro { font-size: 19px; line-height: 1.55; color: var(--body); max-width: 580px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+  @media (max-width: 640px) {
+    .hero { padding-block: 48px 56px; gap: 40px; }
+    h1 { font-size: clamp(38px, 10vw, 44px); }
+    .intro { font-size: 17px; }
+  }
+</style>

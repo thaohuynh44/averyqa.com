@@ -1,0 +1,35 @@
+---
+import type { HomeContent } from '../../content/types';
+interface Props { t: HomeContent['toolkit'] }
+const { t } = Astro.props;
+---
+<section id="toolkit" class="container section toolkit">
+  <div class="section-head">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h2 class="section-title">{t.heading}</h2>
+  </div>
+  <ul role="list" class="matrix">
+    {t.cells.map((cell) => (
+      <li class:list={['cell', { highlight: cell.highlight }]}>
+        <h3 class="label">{cell.label}</h3>
+        <p class="tools">{cell.lines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .toolkit { display: flex; flex-direction: column; gap: 48px; }
+  .matrix {
+    margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border-top: 1.5px solid var(--ink); border-left: 1px solid var(--line);
+  }
+  .cell {
+    padding: 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  h3.label { font-weight: 400; }
+  .tools { font-family: var(--font-display); font-size: 20px; font-weight: 500; line-height: 1.4; }
+  .highlight { background: var(--inv); color: #F3F1EC; }
+  .highlight .label { color: var(--accent); }
+</style>

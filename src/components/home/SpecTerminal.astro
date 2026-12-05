@@ -1,0 +1,121 @@
+---
+import type { HomeContent } from '../../content/types';
+interface Props { t: HomeContent['terminal'] }
+const { t } = Astro.props;
+const total = t.lines.length;
+---
+<div class="terminal inverse" data-terminal data-total={total} data-suffix={t.passingSuffix}>
+  <div class="term-bar">
+    <div class="term-title">
+      <span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span><span class="dot" aria-hidden="true"></span>
+      <span class="file">{t.filename}</span>
+    </div>
+    <button type="button" class="rerun" data-rerun>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>{t.rerun}
+    </button>
+  </div>
+  <div class="term-body" aria-label={t.label} role="group">
+    <div class="cmd">{t.command}</div>
+    <div class="describe"><span class="kw">describe</span>(<span class="str">'{t.describe}'</span>)</div>
+    <ul role="list" class="lines">
+      {t.lines.map((line) => (
+        <li class="line" data-line>
+          <span class="tick" aria-hidden="true">✓</span>
+          <span class="text">{line.label}</span>
+          <span class="tag">{line.tag}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="running" data-running hidden>{t.running}</div>
+  </div>
+  <div class="term-foot">
+    <span class="passing" data-passing>{total}{t.passingSuffix}</span>
+    <span>{t.failing}</span>
+    <span>{t.flaky}</span>
+  </div>
+</div>
+
+<style>
+  .terminal {
+    flex: 1 1 460px; min-width: 0;
+    background: var(--code-bg); color: var(--inv-text);
+    font-family: var(--font-mono); font-size: 14px; line-height: 1.7;
+    box-shadow: 14px 14px 0 var(--accent);
+  }
+  .term-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid #2C2C2C;
+  }
+  .term-title { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--inv-line); display: inline-block; }
+  .file { margin-left: 10px; color: var(--inv-muted); font-size: 13px; }
+  .rerun {
+    background: transparent; color: var(--inv-text); border: 1px solid var(--inv-chip);
+    font-family: var(--font-mono); font-size: 12px; padding: 0 14px; min-height: 44px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .rerun:hover { border-color: var(--inv-text); }
+  .term-body { padding: 22px 24px 8px; min-height: 330px; }
+  .cmd { color: var(--inv-muted); }
+  .describe { margin-top: 12px; }
+  .kw { color: var(--code-keyword); }
+  .str { color: var(--code-string); }
+  .lines { margin: 0; padding: 0; list-style: none; }
+  .line, .running { padding-left: 20px; }
+  .line { display: flex; gap: 12px; align-items: baseline; }
+  .tick { color: #4ADE80; }
+  .text { flex: 1; }
+  .tag { color: #8A877F; font-size: 12px; }
+  .running { color: var(--inv-muted); }
+  .term-foot {
+    border-top: 1px solid #2C2C2C; padding: 14px 24px;
+    display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--inv-muted);
+  }
+  .passing { color: #4ADE80; }
+
+  /* With motion allowed, lines start hidden until the script takes over (no flash). */
+  :global(.motion) .terminal:not([data-ready]) .line { display: none; }
+  .line[hidden] { display: none; }
+
+  @media (max-width: 640px) {
+    .terminal { font-size: 13px; box-shadow: 8px 8px 0 var(--accent); }
+    .term-body { padding-inline: 16px; min-height: 0; }
+  }
+</style>
+
+<script>
+  const STEP_MS = 360;
+
+  for (const el of document.querySelectorAll<HTMLElement>('[data-terminal]')) {
+    const lines = [...el.querySelectorAll<HTMLElement>('[data-line]')];
+    const running = el.querySelector<HTMLElement>('[data-running]');
+    const passing = el.querySelector<HTMLElement>('[data-passing]');
+    const rerun = el.querySelector<HTMLButtonElement>('[data-rerun]');
+    const total = lines.length;
+    const suffix = el.dataset.suffix ?? '';
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer: number | undefined;
+
+    const render = (shown: number) => {
+      lines.forEach((line, i) => { line.hidden = i >= shown; });
+      if (running) running.hidden = shown > total;
+      if (passing) passing.textContent = `${Math.min(shown, total)}${suffix}`;
+    };
+
+    const start = () => {
+      window.clearInterval(timer);
+      el.dataset.ready = '';
+      if (reduced.matches) { render(total + 1); return; }
+      let shown = 0;
+      render(shown);
+      timer = window.setInterval(() => {
+        shown += 1;
+        render(shown);
+        if (shown > total) window.clearInterval(timer);
+      }, STEP_MS);
+    };
+
+    rerun?.addEventListener('click', start);
+    start();
+  }
+</script>

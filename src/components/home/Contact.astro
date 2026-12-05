@@ -1,0 +1,48 @@
+---
+import type { HomeContent } from '../../content/types';
+import { site } from '../../content/site';
+interface Props { t: HomeContent['contact'] }
+const { t } = Astro.props;
+---
+<section id="contact" class="contact on-accent">
+  <div class="container inner">
+    <p class="eyebrow-dark">{t.eyebrow}</p>
+    <h2>{t.heading}</h2>
+    <div class="cmd">{t.command}</div>
+    <div class="links">
+      <a class="link strong" href={`mailto:${site.links.email}`}>{t.email}</a>
+      <a class="link" href={site.links.linkedin} rel="me noopener">{t.linkedin}</a>
+      <a class="link" href={site.links.github} rel="me noopener">{t.github}</a>
+      <a class="link cv" href={site.links.cv}>{t.cv}</a>
+    </div>
+    <p class="eyebrow-dark">{t.note}</p>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--accent); }
+  .inner { padding-block: var(--section-y) 96px; display: flex; flex-direction: column; gap: 40px; }
+  .eyebrow-dark { font-family: var(--font-mono); font-size: 13px; }
+  h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(44px, 6vw, 96px); line-height: 0.98; letter-spacing: -0.04em; max-width: 1000px;
+  }
+  .cmd {
+    font-family: var(--font-mono); font-size: 16px; background: #121212; color: #EDEBE6;
+    padding: 18px 22px; align-self: flex-start; max-width: 100%; overflow-wrap: anywhere;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--font-mono); font-size: 15px; }
+  .link {
+    border: 1.5px solid #121212; padding: 14px 22px; min-height: 48px;
+    display: inline-flex; align-items: center; text-decoration: none; color: #121212;
+  }
+  .link:hover { background: #121212; color: var(--accent); }
+  .strong { font-weight: 600; }
+  .cv { background: #121212; color: #F3F1EC; font-weight: 600; }
+  .cv:hover { background: transparent; color: #121212; }
+
+  @media (max-width: 640px) {
+    .inner { padding-bottom: 72px; }
+    .cmd { font-size: 14px; }
+  }
+</style>

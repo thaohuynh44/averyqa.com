@@ -1,5 +1,15 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/home/Hero.astro';
+import Glance from '../../components/home/Glance.astro';
+import Range from '../../components/home/Range.astro';
+import Domains from '../../components/home/Domains.astro';
+import FitCheck from '../../components/home/FitCheck.astro';
+import Approach from '../../components/home/Approach.astro';
+import Work from '../../components/home/Work.astro';
+import Toolkit from '../../components/home/Toolkit.astro';
+import BuildLog from '../../components/home/BuildLog.astro';
+import Contact from '../../components/home/Contact.astro';
 import { getContent, languages, type Lang } from '../../i18n';
 
 export function getStaticPaths() {
@@ -10,7 +20,14 @@ const lang = Astro.params.lang as Lang;
 const { home } = getContent(lang);
 ---
 <BaseLayout lang={lang} page="/" title={home.meta.title} description={home.meta.description}>
-  <section id="top" class="container" style="padding-block: 88px">
-    <h1 style="font-family: var(--font-display)">{home.hero.headline}</h1>
-  </section>
+  <Hero hero={home.hero} terminal={home.terminal} />
+  <Glance t={home.glance} />
+  <Range t={home.range} />
+  <Domains t={home.domains} />
+  <FitCheck t={home.fit} />
+  <Approach t={home.approach} />
+  <Work t={home.work} lang={lang} />
+  <Toolkit t={home.toolkit} />
+  <BuildLog t={home.history} />
+  <Contact t={home.contact} />
 </BaseLayout>

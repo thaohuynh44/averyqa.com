@@ -1,0 +1,65 @@
+---
+import type { HomeContent } from '../../content/types';
+interface Props { t: HomeContent['approach'] }
+const { t } = Astro.props;
+const p = t.pyramid;
+---
+<section id="approach" class="container section approach">
+  <div class="copy">
+    <div class="section-head">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="section-title">{t.heading}</h2>
+    </div>
+    <p class="intro">{t.intro}</p>
+    <ol role="list" class="phases">
+      {t.phases.map((phase) => (
+        <li class="phase">
+          <p class="eyebrow">{phase.label}</p>
+          <h3>{phase.name}</h3>
+          <p class="text">{phase.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <figure class="pyramid">
+    <div role="img" aria-label={p.label} class="tiers">
+      <div class="tier t-explore on-accent">{p.exploratory}</div>
+      <div class="tier t-ui">{p.ui}</div>
+      <div class="tier t-api">{p.api}</div>
+      <div class="tier t-unit">{p.unit}</div>
+      <div class="tier t-perf">{p.performance}</div>
+    </div>
+    <figcaption class="label">{p.caption}</figcaption>
+  </figure>
+</section>
+
+<style>
+  .approach { display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start; }
+  .copy { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 32px; }
+  .intro { color: var(--body); max-width: 560px; }
+  .phases {
+    margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    border-top: 1px solid var(--ink);
+  }
+  .phase { padding: 24px 24px 28px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  h3 { font-family: var(--font-display); font-size: 21px; font-weight: 600; }
+  .text { color: var(--body); font-size: 15px; }
+
+  .pyramid { flex: 1 1 440px; min-width: 0; margin: 0; padding-top: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .tiers { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .tier { text-align: center; font-family: var(--font-mono); font-size: 13px; padding: 20px 8px; }
+  .t-explore { width: 34%; background: var(--accent); padding-block: 16px; font-weight: 600; }
+  .t-ui { width: 54%; background: var(--inv); color: #F3F1EC; }
+  .t-api { width: 76%; background: var(--band); color: #F3F1EC; padding-block: 24px; }
+  .t-unit { width: 98%; background: var(--line); color: var(--ink); padding-block: 28px; }
+  .t-perf { width: 98%; border: 1.5px dashed var(--ink); padding-block: 14px; margin-top: 10px; }
+
+  @media (max-width: 640px) {
+    .pyramid { padding-top: 0; }
+    .t-explore { width: 50%; }
+    .t-ui { width: 66%; }
+    .t-api { width: 84%; }
+    .t-unit, .t-perf { width: 100%; }
+  }
+</style>

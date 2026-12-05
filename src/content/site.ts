@@ -6,7 +6,7 @@ export const site = {
   url: 'https://averyqa.com',
   logo: 'avery.qa',
   links: {
-    email: 'avery@averyqa.com',
+    email: 'contact@averyqa.com',
     linkedin: 'https://www.linkedin.com/in/averyhuynh/',
     github: '#contact',
     cv: '#contact',

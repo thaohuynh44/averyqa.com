@@ -66,14 +66,22 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
-      - name: Keep baselines written for new visual tests
-        # A visual test with no Linux baseline fails and writes one; download it,
-        # review it and commit it. Changed screenshots: npm run test:update-snapshots:linux
+      - name: Keep screenshots from failed visual tests
+        # new/: baselines written for visual tests that had none.
+        # actual/: what a mismatching test saw (<name>-actual.png → <name>-chromium-linux.png).
+        # Review before committing. Usually easier: npm run test:update-snapshots:linux
         if: ${{ failure() }}
+        run: |
+          mkdir -p linux-snapshots/new linux-snapshots/actual
+          # Written during this run, so newer than the checked-out files.
+          find tests/visual.spec.ts-snapshots -name '*-linux.png' -newer package-lock.json \
+            -exec cp -t linux-snapshots/new/ {} +
+          find test-results -name '*-actual.png' -exec cp -t linux-snapshots/actual/ {} +
+      - if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: new-linux-snapshots
-          path: tests/visual.spec.ts-snapshots/*-linux.png
+          name: linux-snapshot-candidates
+          path: linux-snapshots/
           if-no-files-found: ignore
           retention-days: 3
       - name: Keep the JSON results for the Live QA page

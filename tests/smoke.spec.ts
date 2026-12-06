@@ -80,6 +80,24 @@ for (const lang of languages) {
       await expect(home.rangeSection.getByRole('img')).toHaveCount(0);
     });
 
+    test('the CV button downloads the PDF', async ({ page }) => {
+      const home = new HomePage(page, lang);
+      await home.goto();
+      const cv = home.section('contact').getByRole('link', { name: home.home.contact.cv });
+      await expect(cv).toHaveAttribute('href', site.links.cv);
+      await expect(cv).toHaveAttribute('download', '');
+
+      const download = page.waitForEvent('download');
+      await cv.click();
+      expect((await download).suggestedFilename()).toBe(site.links.cv.split('/').pop());
+
+      // The file behind the link is a real PDF, not a 404 page.
+      const response = await page.request.get(site.links.cv);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('application/pdf');
+      expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    });
+
     test('contact section links to the email address, LinkedIn and GitHub', async ({ page }) => {
       const home = new HomePage(page, lang);
       await home.goto();

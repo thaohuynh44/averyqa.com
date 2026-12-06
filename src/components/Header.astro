@@ -25,7 +25,7 @@ const section = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
           <a href={localizedPath(lang, '/framework/')}>{t.nav.framework}</a>
           <a href={localizedPath(lang, '/quality/')} class="live"><span class="dot" aria-hidden="true"></span>{t.nav.liveQa}</a>
           <a href={section('history')}>{t.nav.history}</a>
-          <a href={section('contact')} class="cv">{t.nav.downloadCv}</a>
+          <a href={site.links.cv} class="cv" download>{t.nav.downloadCv}</a>
         </>
       ) : (
         <>

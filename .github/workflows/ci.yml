@@ -73,9 +73,11 @@ jobs:
         if: ${{ failure() }}
         run: |
           mkdir -p linux-snapshots/new linux-snapshots/actual
-          # Written during this run, so newer than the checked-out files.
-          find tests/visual.spec.ts-snapshots -name '*-linux.png' -newer package-lock.json \
-            -exec cp -t linux-snapshots/new/ {} +
+          # Untracked = written during this run. The container runs as another user,
+          # so tell git the checkout is safe to read.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git ls-files --others --exclude-standard -- 'tests/visual.spec.ts-snapshots/*-linux.png' \
+            | xargs -r cp -t linux-snapshots/new/
           find test-results -name '*-actual.png' -exec cp -t linux-snapshots/actual/ {} +
       - if: ${{ failure() }}
         uses: actions/upload-artifact@v7

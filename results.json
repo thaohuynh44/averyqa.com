@@ -20,14 +20,24 @@
       "flaky": 0,
       "durationMs": 27028,
       "blocking": 0
+    },
+    {
+      "id": 12,
+      "status": "pass",
+      "branch": "main",
+      "passed": 162,
+      "failed": 0,
+      "flaky": 0,
+      "durationMs": 39334,
+      "blocking": 0
     }
   ],
   "suites": [
     {
       "id": "smoke",
       "tool": "PLAYWRIGHT",
-      "passed": 30,
-      "total": 30
+      "passed": 32,
+      "total": 32
     },
     {
       "id": "a11y",
@@ -56,8 +66,8 @@
     {
       "id": "links",
       "tool": "LINKINATOR",
-      "passed": 18,
-      "total": 18
+      "passed": 19,
+      "total": 19
     }
   ],
   "lighthouse": {

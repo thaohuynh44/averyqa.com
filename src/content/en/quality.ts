@@ -65,13 +65,13 @@ export const quality: QualityContent = {
       },
       "links": {
         "name": "Broken links",
-        "desc": "Every internal and external link resolves."
+        "desc": "Every internal link and anchor resolves."
       }
     }
   },
   "lighthouse": {
     "eyebrow": "LIGHTHOUSE · MOBILE",
-    "heading": "A release fails if any score drops below 90.",
+    "heading": "A release fails if performance drops below 90, or any other score below 100.",
     "labels": {
       "performance": "Performance",
       "accessibility": "Accessibility",
@@ -84,13 +84,13 @@ export const quality: QualityContent = {
     "steps": [
       {
         "label": "STEP 1",
-        "name": "Push to main",
-        "text": "Every change to this site triggers a GitHub Actions workflow."
+        "name": "Open a pull request",
+        "text": "Every change goes through a pull request, which triggers a GitHub Actions workflow."
       },
       {
         "label": "STEP 2",
         "name": "Run every suite",
-        "text": "Playwright, axe-core and Lighthouse test the built site in Docker."
+        "text": "Playwright and axe-core test the built site in Docker; Lighthouse scores every page."
       },
       {
         "label": "STEP 3",

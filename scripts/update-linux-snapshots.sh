@@ -29,5 +29,9 @@ done
 [ "$run" = "$before" ] && { echo "The run did not start." >&2; exit 1; }
 
 gh run watch "$run" --exit-status
-gh run download "$run" --name linux-snapshots --dir "$DIR"
-echo "Downloaded. Review with: git status $DIR"
+# gh will not overwrite existing files, so download to a temp folder and copy over.
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+gh run download "$run" --name linux-snapshots --dir "$tmp"
+cp "$tmp"/*-linux.png "$DIR"/
+echo "Downloaded $(ls "$tmp" | wc -l | tr -d ' ') images. Review with: git status $DIR"

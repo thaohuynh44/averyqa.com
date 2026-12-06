@@ -8,3 +8,9 @@ test-results/
 playwright-report/
 blob-report/
 .lighthouseci/
+
+# CI outputs
+ci-output/
+src/data/results.json
+core
+*.core

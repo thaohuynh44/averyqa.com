@@ -1,0 +1,11 @@
+{
+  "recurse": true,
+  "checkFragments": true,
+  "timeout": 15000,
+  "retryErrors": true,
+  "retryErrorsCount": 2,
+  "skip": [
+    "^https://(www\\.)?linkedin\\.com/",
+    "^https://averyqa\\.com/"
+  ]
+}

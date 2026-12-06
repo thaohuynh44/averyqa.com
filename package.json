@@ -16,7 +16,11 @@
     "check": "npm run typecheck && npm run lint",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "test:update-snapshots": "playwright test tests/visual.spec.ts --update-snapshots"
+    "test:update-snapshots": "playwright test tests/visual.spec.ts --update-snapshots",
+    "test:update-snapshots:linux": "bash scripts/update-linux-snapshots.sh",
+    "lighthouse": "lhci autorun",
+    "links": "linkinator dist --config linkinator.config.json",
+    "results": "node scripts/build-results.ts --playwright test-results/results.json --lighthouse ci-output/lighthouse --links ci-output/links.json --history ci-output/history.json"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
@@ -28,11 +32,13 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "@types/node": "^24.19.4",
     "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.3",
     "globals": "^17.15.0",
+    "linkinator": "^8.1.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }

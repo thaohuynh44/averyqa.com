@@ -65,13 +65,13 @@ export const quality: QualityContent = {
       },
       "links": {
         "name": "Liên kết hỏng",
-        "desc": "Mọi liên kết trong và ngoài đều hoạt động."
+        "desc": "Mọi liên kết nội bộ và liên kết neo đều hoạt động."
       }
     }
   },
   "lighthouse": {
     "eyebrow": "LIGHTHOUSE · DI ĐỘNG",
-    "heading": "Bản phát hành bị chặn nếu bất kỳ điểm nào dưới 90.",
+    "heading": "Bản phát hành bị chặn nếu hiệu năng dưới 90, hoặc bất kỳ điểm nào khác dưới 100.",
     "labels": {
       "performance": "Hiệu năng",
       "accessibility": "Truy cập",
@@ -84,13 +84,13 @@ export const quality: QualityContent = {
     "steps": [
       {
         "label": "BƯỚC 1",
-        "name": "Push lên main",
-        "text": "Mọi thay đổi trên trang đều kích hoạt một workflow GitHub Actions."
+        "name": "Mở pull request",
+        "text": "Mọi thay đổi đều đi qua một pull request và kích hoạt workflow GitHub Actions."
       },
       {
         "label": "BƯỚC 2",
         "name": "Chạy mọi bộ test",
-        "text": "Playwright, axe-core và Lighthouse kiểm thử bản build trong Docker."
+        "text": "Playwright và axe-core kiểm thử bản build trong Docker; Lighthouse chấm điểm mọi trang."
       },
       {
         "label": "BƯỚC 3",

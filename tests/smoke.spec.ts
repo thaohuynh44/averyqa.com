@@ -80,6 +80,28 @@ for (const lang of languages) {
       await expect(home.rangeSection.getByRole('img')).toHaveCount(0);
     });
 
+    test('both CV buttons, in the menu and in Contact, download the PDF', async ({ page }) => {
+      const home = new HomePage(page, lang);
+      await home.goto();
+      const buttons = [
+        home.navLink(home.common.nav.downloadCv),
+        home.section('contact').getByRole('link', { name: home.home.contact.cv }),
+      ];
+      for (const cv of buttons) {
+        await expect(cv).toHaveAttribute('href', site.links.cv);
+        await expect(cv).toHaveAttribute('download', '');
+        const download = page.waitForEvent('download');
+        await cv.click();
+        expect((await download).suggestedFilename()).toBe(site.links.cv.split('/').pop());
+      }
+
+      // The file behind the link is a real PDF, not a 404 page.
+      const response = await page.request.get(site.links.cv);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toContain('application/pdf');
+      expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+    });
+
     test('contact section links to the email address, LinkedIn and GitHub', async ({ page }) => {
       const home = new HomePage(page, lang);
       await home.goto();
@@ -99,7 +121,6 @@ for (const lang of languages) {
         [home.common.nav.approach, 'approach'],
         [home.common.nav.work, 'work'],
         [home.common.nav.history, 'history'],
-        [home.common.nav.downloadCv, 'contact'],
       ] as const;
       for (const [name, id] of links) {
         await home.navLink(name).click();

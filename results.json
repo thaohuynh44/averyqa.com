@@ -1,0 +1,59 @@
+{
+  "sample": false,
+  "runs": [
+    {
+      "id": 6,
+      "status": "pass",
+      "branch": "main",
+      "passed": 160,
+      "failed": 0,
+      "flaky": 0,
+      "durationMs": 28649,
+      "blocking": 0
+    }
+  ],
+  "suites": [
+    {
+      "id": "smoke",
+      "tool": "PLAYWRIGHT",
+      "passed": 30,
+      "total": 30
+    },
+    {
+      "id": "a11y",
+      "tool": "AXE-CORE",
+      "passed": 12,
+      "total": 12
+    },
+    {
+      "id": "visual",
+      "tool": "PLAYWRIGHT",
+      "passed": 31,
+      "total": 31
+    },
+    {
+      "id": "responsive",
+      "tool": "PLAYWRIGHT",
+      "passed": 72,
+      "total": 72
+    },
+    {
+      "id": "interactions",
+      "tool": "PLAYWRIGHT",
+      "passed": 9,
+      "total": 9
+    },
+    {
+      "id": "links",
+      "tool": "LINKINATOR",
+      "passed": 18,
+      "total": 18
+    }
+  ],
+  "lighthouse": {
+    "performance": 100,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100
+  }
+}
